@@ -1,0 +1,249 @@
+@extends('layouts.app')
+@section('title', 'Home')
+
+@push('css')
+@endpush
+ 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+
+@section('app-content')
+@if(session('success'))
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        Swal.fire({
+            icon: 'success',
+            title: 'Success!',
+            text: "{{ session('success') }}",
+            confirmButtonColor: '#4f46e5'
+        });
+    });
+</script>
+@endif
+
+<!-- Hero Section -->
+<section class="hero-section relative">
+    <!-- Background -->
+    <div class="hero-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-pattern"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-20">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <!-- Left Content -->
+            <div class="text-center lg:text-left">
+                <!-- Badge -->
+                <div class="reveal mb-6" data-delay="0">
+                    <span class="badge-new">
+                        <span class="w-2 h-2 bg-[var(--accent)] rounded-full animate-pulse"></span>
+                        New! Check out our latest features
+                    </span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="reveal text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 text-[var(--text-primary)]" data-delay="100">
+                    Creating The Best
+                    <span class="text-accent-gradient"> Accounting</span>
+                    <br>Solution.
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="reveal text-lg text-[var(--text-secondary)] mb-8 max-w-lg mx-auto lg:mx-0" data-delay="200">
+                    Ascension Accounting specializes in a range of accounting services, providing exceptional support. We manage your books, allowing you to focus less on worries and more on living. Our accounting firm operates entirely online.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="reveal flex flex-wrap gap-4 justify-center lg:justify-start mb-12" data-delay="300">
+                    <button class="btn-primary text-base py-3 px-8">
+                        Get Started Free
+                        <svg class="inline-block ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </button>
+                    <button class="btn-secondary text-base py-3 px-8">
+                        <svg class="inline-block mr-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Watch Demo
+                    </button>
+                </div>
+
+                <!-- Trust Section -->
+                <div class="reveal flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start" data-delay="400">
+                    <div class="avatar-stack">
+                        <div class="avatar bg-gradient-to-br from-blue-500 to-purple-600"></div>
+                        <div class="avatar bg-gradient-to-br from-green-500 to-teal-600"></div>
+                        <div class="avatar bg-gradient-to-br from-orange-500 to-red-600"></div>
+                        <div class="avatar bg-gradient-to-br from-pink-500 to-rose-600"></div>
+                        <div class="avatar bg-[var(--accent)] flex items-center justify-center text-xs font-bold text-white">+2k</div>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-sm font-bold text-[var(--text-primary)]">2,500+ Companies</div>
+                        <div class="text-xs text-[var(--text-secondary)]">Trust DriveMonD worldwide</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content - Dashboard Mockup -->
+            <div class="reveal relative hidden lg:block" data-delay="200">
+                <!-- Floating Card 1 -->
+                <div class="floating-card floating-card-1 w-52">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs text-[var(--text-secondary)]">New Booking</div>
+                            <div class="text-sm font-bold text-[var(--text-primary)]">Tesla Model 3</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-[var(--text-secondary)]">5 mins ago</span>
+                        <span class="text-sm font-bold text-[var(--accent-dark)]">$450</span>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Image -->
+                <div class="dashboard-mockup">
+                    <div class="mockup-inner p-1">
+                        <img 
+                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" 
+                            alt="Dashboard Preview" 
+                            class="rounded-2xl w-full h-auto"
+                        >
+                    </div>
+                </div>
+
+                <!-- Floating Card 2 -->
+                <div class="floating-card floating-card-2 w-56">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-medium text-[var(--text-secondary)]">Total Revenue</span>
+                        <span class="text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-full">+24.5%</span>
+                    </div>
+                    <div class="text-2xl font-bold mb-3 text-[var(--text-primary)]">$124,500</div>
+                    <div class="h-14 flex items-end gap-1.5">
+                        <div class="chart-bar flex-1 opacity-40" style="height: 40%"></div>
+                        <div class="chart-bar flex-1 opacity-50" style="height: 60%"></div>
+                        <div class="chart-bar flex-1 opacity-45" style="height: 45%"></div>
+                        <div class="chart-bar flex-1 opacity-70" style="height: 80%"></div>
+                        <div class="chart-bar flex-1 opacity-55" style="height: 65%"></div>
+                        <div class="chart-bar flex-1 opacity-80" style="height: 90%"></div>
+                        <div class="chart-bar flex-1" style="height: 100%"></div>
+                    </div>
+                </div>
+
+                <!-- Floating Card 3 -->
+                <div class="floating-card floating-card-3 px-5 py-3.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+                        <span class="text-sm font-semibold text-[var(--text-primary)]">Live: 142 Active Rentals</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+ <!-- SERVICES SECTION -->
+<section id="services" class="py-24 bg-[aliceblue]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[var(--accent-dark)]">What We Do</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4 mb-4">We provide the best services</h2>
+        <p class="text-gray-600 max-w-4xl mx-auto mb-12 leading-relaxed">We handle your financial, accounting, and taxation needs so you can focus on growing your core business. Trust our local team of accounting experts to guide and support your business operations through the preparation and filing of company tax declarations, maintaining the company accounts, and provision of treasury services.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-emerald-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                    <img src="{{ asset('Frontend/icons/services/taxes.png') }}" alt="Tax Services Icon" class="w-10 h-10 object-contain">
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Tax Services</h3>
+                <p class="text-gray-600 leading-relaxed text-center">Ascension Accounting: Your Trusted Partner for Tax Services in Australia Ascension Accounting is proud to offer comprehensive tax services tailored to meet the needs of individuals and businesses across Australia. Our team of experienced tax professionals is dedicated to providing accurate, compliant, and strategic</p>
+            </div>
+
+            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-sky-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                    <img src="{{ asset('Frontend/icons/services/analysis.png') }}" alt="Accounting Services Icon" class="w-10 h-10 object-contain">
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Accounting Services</h3>
+                <p class="text-gray-600 leading-relaxed text-center">Ascension Accounting: Your Comprehensive Accounting Services Partner Ascension Accounting is dedicated to providing a full range of accounting services tailored to meet the unique needs of businesses and individuals. Our expertise and commitment to excellence ensure that you receive the highest quality financial</p>
+            </div>
+
+            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-amber-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                    <img src="{{ asset('Frontend/icons/services/bookkeeping.png') }}" alt="Bookkeeping Services Icon" class="w-10 h-10 object-contain">
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Bookkeeping Services</h3>
+                <p class="text-gray-600 leading-relaxed text-center">Ascension Accounting Provides Comprehensive Bookkeeping Services At Ascension Accounting, we understand that managing your finances can be a daunting task. Our comprehensive bookkeeping services are designed to help businesses and individuals stay on top of their financial records with ease and precision.</p>
+            </div>
+
+            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-violet-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                    <img src="{{ asset('Frontend/icons/services/communication.png') }}" alt="Consulting Services Icon" class="w-10 h-10 object-contain">
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Consulting Services</h3>
+                <p class="text-gray-600 leading-relaxed text-center">Ascension Accounting offers a comprehensive range of services to all our clients. We are an accounting firm based in Sydney, Australia serving clients in Australia. Consulting Services We can help your business identify areas negatively affecting profitability and growth and develop solutions that</p>
+            </div>
+
+            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center md:col-span-2 xl:col-span-1">
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-rose-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                    <img src="{{ asset('Frontend/icons/services/company.png') }}" alt="Company Registration Icon" class="w-10 h-10 object-contain">
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Company Registration</h3>
+                <p class="text-gray-600 leading-relaxed text-center">Ascension Accounting: Your Partner in Business Success At Ascension Accounting, we are committed to supporting your business journey from inception to growth. We are excited to offer company registration services to our accounting clients, providing a comprehensive, seamless experience. Why Choose Ascension Accounting for</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section id="about" class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team Meeting" class="rounded-2xl shadow-2xl w-full">
+                <div class="absolute -bottom-8 -right-8 bg-[var(--accent-dark)] text-white p-6 rounded-xl shadow-xl hidden md:block">
+                    <p class="text-4xl font-bold">10+</p>
+                    <p class="text-sm opacity-90">Years Experience</p>
+                </div>
+            </div>
+            <div>
+                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[var(--accent-dark)]">About Us</span>
+                <h2 class="mt-2 mb-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-[var(--text-primary)]">
+                    We <span class="text-accent-gradient">execute
+                    </span> our ideas from the start to finish.
+                </h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Our firm provides tailored solutions that meet the unique needs of each client, ensuring personalized attention and customized strategies. With a solid background in accounting and tax services, our firm brings a wealth of knowledge and experience, ensuring clients receive accurate and reliable advice.
+                </p>
+                <p class="text-gray-600 mb-8 leading-relaxed">
+                    Our firm prioritizes the client's interests, focusing on building long-term relationships based on trust and transparency. We stay up-to-date with the latest industry trends and technologies, offering innovative solutions that help clients streamline their processes and improve efficiency.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-xl font-bold text-gray-900">150+</h4>
+                        <p class="text-gray-500 text-sm">Happy Clients</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-gray-900">100%</h4>
+                        <p class="text-gray-500 text-sm">Online Secure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@endsection
+@push('script')
+@endpush
