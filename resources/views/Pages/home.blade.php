@@ -205,6 +205,106 @@
 </section>
 
 
+<!-- WHY CHOOSE US SECTION -->
+<section id="why-choose-us" class="py-24 bg-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-80 h-80 bg-emerald-100/50 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-sky-100/60 rounded-full blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-12 items-center">
+            <div class="relative">
+                <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-[2rem] bg-[var(--accent-dark)]/15"></div>
+                <div class="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100 shadow-2xl">
+                    <img src="{{ asset('Frontend/whychoose/2-1.jpg') }}"
+                         alt="Why Choose Ascension Accounting"
+                         class="w-full h-full object-cover">
+                </div>
+
+                <div class="absolute left-4 right-4 bottom-4 rounded-3xl bg-slate-950/70 p-5 text-white backdrop-blur-md">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">Why Choose Us</p>
+                    <p class="mt-2 text-2xl font-bold leading-tight">Bringing accounting solutions and ideas</p>
+                    <p class="mt-2 text-sm text-slate-200">Reliable, compliant, and forward-thinking support for businesses and individuals across Australia.</p>
+                </div>
+            </div>
+
+            <div>
+                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
+                    Why Choose Us
+                </span>
+                <h2 class="mt-5 text-4xl md:text-5xl font-extrabold leading-tight text-[var(--text-primary)]">
+                    Bringing accounting <span class="text-accent-gradient">solutions and ideas</span>
+                </h2>
+                <p class="mt-5 text-base md:text-lg leading-8 text-[var(--text-secondary)]">
+                    As a registered tax agent, we are recognized by the Australian Taxation Office (ATO), ensuring your clients receive reliable and compliant tax advice, tailored support, and practical financial guidance that helps them move toward their goals with confidence.
+                </p>
+
+                <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-[var(--accent-dark)]">
+                                <i class="fas fa-file-signature text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">ATO Registered</h3>
+                        </div>
+                        <p class="text-sm leading-7 text-slate-600">Trusted tax services with compliance-focused advice backed by recognised professional registration.</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
+                                <i class="fas fa-user-check text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Tailored Service</h3>
+                        </div>
+                        <p class="text-sm leading-7 text-slate-600">Every client gets support shaped around their unique needs, priorities, and financial objectives.</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700">
+                                <i class="fas fa-lightbulb text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Proactive Advice</h3>
+                        </div>
+                        <p class="text-sm leading-7 text-slate-600">We keep clients informed on regulations, tax strategies, and planning opportunities that matter.</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
+                                <i class="fas fa-microchip text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Smart Technology</h3>
+                        </div>
+                        <p class="text-sm leading-7 text-slate-600">Speech recognition and modern IT tools improve efficiency, accuracy, and service delivery.</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-700">
+                                <i class="fas fa-chart-line text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Future Ready</h3>
+                        </div>
+                        <p class="text-sm leading-7 text-slate-600">We stay ahead of industry trends and adapt services to meet changing business needs.</p>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-100 text-cyan-700">
+                                <i class="fas fa-handshake text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900">Ethical & Trusted</h3>
+                        </div>
+                        <p class="text-sm leading-7 text-slate-600">High ethical standards build lasting trust, credibility, and confidence in every engagement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
 <!-- ABOUT SECTION -->
 <section id="about" class="py-24 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -237,6 +337,35 @@
                         <h4 class="text-xl font-bold text-gray-900">100%</h4>
                         <p class="text-gray-500 text-sm">Online Secure</p>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- CONTACT CTA SECTION -->
+<section class="py-24 bg-white">
+    <div class="max-w-[100rem] mx-auto px-3 sm:px-4 lg:px-6">
+        <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0C4A6E] via-[#075985] to-sky-700 px-6 py-16 md:px-12 md:py-18 lg:px-24 lg:py-20 text-center shadow-2xl shadow-sky-100/80">
+            <div class="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 w-72 h-72 bg-cyan-200/20 rounded-full blur-3xl"></div>
+
+            <div class="relative z-10 max-w-6xl mx-auto">
+                <span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-100">
+                    Contact Us
+                </span>
+                <h2 class="mt-5 text-3xl md:text-5xl font-extrabold text-white leading-tight">
+                    We are here to answer your questions 24/7
+                </h2>
+                <p class="mt-4 text-lg md:text-xl text-sky-100 font-medium">
+                    Need for accounting solution services
+                </p>
+
+                <div class="mt-10">
+                    <a href="{{ route('contact') }}" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white px-10 py-4 text-lg font-bold text-sky-700 shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-sky-50">
+                        Contact Us
+                    </a>
                 </div>
             </div>
         </div>
