@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ascension Accounting</title>
+  <link rel="icon" type="image/png" href="{{ asset('logo/logo.png') }}">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,6 +171,12 @@
           background: rgba(0, 0, 0, 0.04);
       }
 
+      .nav-link-active {
+          color: var(--accent-dark);
+          background: rgba(16, 185, 129, 0.12);
+          box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.14);
+      }
+
       .nav-item {
           position: relative;
       }
@@ -217,6 +224,11 @@
       .dropdown-link:hover {
           color: var(--text-primary);
           background: rgba(16, 185, 129, 0.08);
+      }
+
+      .dropdown-link-active {
+          color: var(--accent-dark);
+          background: rgba(16, 185, 129, 0.12);
       }
 
       .dropdown-caret {
@@ -519,6 +531,10 @@
           padding: 8px 0;
       }
 
+      .mobile-menu-list a.active {
+          color: var(--accent-dark);
+      }
+
       .hamburger {
           width: 28px;
           height: 20px;
@@ -631,74 +647,72 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="nav-glass flex items-center justify-between">
                 <!-- Logo -->
-                <a href="{{ route('home') }}" class="flex items-center gap-2 px-4">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--accent)] to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
-                    <span class="font-bold text-lg text-[var(--text-primary)]">Ascension Accounting</span>
+                <a href="{{ route('home') }}" class="flex items-center gap-3 px-4">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-2 shadow-md">
+                        <img src="{{ asset('logo/logo.png') }}" alt="Ascension Accounting logo" class="h-8 w-8 object-contain">
+                    </span>
+                    <span class="font-bold text-lg text-[var(--text-primary)]"><span class="text-[var(--accent-dark)]">Ascension</span> Accounting</span>
                 </a>
 
                 <!-- Nav Links -->
                 <div class="hidden lg:flex items-center">
-                    <a href="{{ route('home') }}" class="nav-link">Home</a>
-                    <a href="{{ route('about') }}" class="nav-link">About</a>
+                    <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">Home</a>
 
                     <div class="nav-item">
-                        <a href="{{ route('services') }}" class="nav-link nav-link-dropdown">
+                        <a href="{{ route('services') }}" class="nav-link nav-link-dropdown {{ request()->routeIs('services', 'service.tax') ? 'nav-link-active' : '' }}">
                             Tax
                             <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
                         </a>
                         <div class="nav-dropdown">
-                            <a href="{{ route('individual-tax') }}" class="dropdown-link">Individual TAX Return (ITR)</a>
-                            <a href="{{ route('company-tax') }}" class="dropdown-link">Company TAX Return (CTR)</a>
-                            <a href="{{ route('partnership-tax') }}" class="dropdown-link">Partnership TAX Return (PTR)</a>
-                            <a href="{{ route('trust-tax') }}" class="dropdown-link">Trust TAX Return (TTR)</a>
+                            <a href="{{ route('service.tax') }}" class="dropdown-link {{ request()->routeIs('service.tax') ? 'dropdown-link-active' : '' }}">Individual TAX Return (ITR)</a>
+                            <a href="#" class="dropdown-link">Company TAX Return (CTR)</a>
+                            <a href="#" class="dropdown-link">Partnership TAX Return (PTR)</a>
+                            <a href="#" class="dropdown-link">Trust TAX Return (TTR)</a>
                         </div>
                     </div>
 
                     <div class="nav-item">
-                        <a href="{{ route('services') }}" class="nav-link nav-link-dropdown">
+                        <a href="{{ route('services') }}" class="nav-link nav-link-dropdown {{ request()->routeIs('service.bookkeeping') ? 'nav-link-active' : '' }}">
                             Bookkeeping
                             <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
                         </a>
                         <div class="nav-dropdown">
-                            <a href="{{ route('businessActivityStatement') }}" class="dropdown-link">Business Activity Statement</a>
-                            <a href="{{ route('payrollManagement') }}" class="dropdown-link">Payroll Management And Superannuation</a>
-                            <a href="{{ route('bookkeepingServices') }}" class="dropdown-link">Bookkeeping Services</a>
+                            <a href="{{ route('service.bookkeeping') }}" class="dropdown-link {{ request()->routeIs('service.bookkeeping') ? 'dropdown-link-active' : '' }}">Business Activity Statement</a>
+                            <a href="#" class="dropdown-link">Payroll Management And Superannuation</a>
+                            <a href="#" class="dropdown-link">Bookkeeping Services</a>
                         </div>
                     </div>
 
                     <div class="nav-item">
-                        <a href="{{ route('services') }}" class="nav-link nav-link-dropdown">
+                        <a href="{{ route('services') }}" class="nav-link nav-link-dropdown {{ request()->routeIs('service.accounting') ? 'nav-link-active' : '' }}">
                             Accounting
                             <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                             </svg>
                         </a>
                         <div class="nav-dropdown">
-                            <a href="{{ route('services') }}" class="dropdown-link">Buying And Selling A Business</a>
-                            <a href="{{ route('services') }}" class="dropdown-link">Business Succession Planning</a>
-                            <a href="{{ route('services') }}" class="dropdown-link">Trusts And The Preparation Of Tax Returns For Trusts</a>
-                            <a href="{{ route('services') }}" class="dropdown-link">ATO Representation</a>
-                            <a href="{{ route('services') }}" class="dropdown-link">Tax Preparation And Planning</a>
-                            <a href="{{ route('services') }}" class="dropdown-link">Financial Forecasts And Projections</a>
-                            <a href="{{ route('services') }}" class="dropdown-link">Reviews And Compilations</a>
-                            <a href="{{ route('services') }}" class="dropdown-link">Consulting Services</a>
+                            <a href="{{ route('service.accounting') }}" class="dropdown-link {{ request()->routeIs('service.accounting') ? 'dropdown-link-active' : '' }}">Buying And Selling A Business</a>
+                            <a href="#" class="dropdown-link">Business Succession Planning</a>
+                            <a href="#" class="dropdown-link">Trusts And The Preparation Of Tax Returns For Trusts</a>
+                            <a href="#" class="dropdown-link">ATO Representation</a>
+                            <a href="#" class="dropdown-link">Tax Preparation And Planning</a>
+                            <a href="#" class="dropdown-link">Financial Forecasts And Projections</a>
+                            <a href="#" class="dropdown-link">Reviews And Compilations</a>
+                            <a href="#" class="dropdown-link">Consulting Services</a>
                         </div>
                     </div>
 
-                    <a href="{{ route('contact') }}" class="nav-link">Contact Us</a>
+                    <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about') ? 'nav-link-active' : '' }}">About</a>
+                    <a href="{{ route('contact') }}" class="nav-link {{ request()->routeIs('contact') ? 'nav-link-active' : '' }}">Contact Us</a>
                 </div>
 
                 <!-- Right Buttons -->
                 <div class="hidden md:flex items-center gap-3 px-2">
-                    <a href="{{ route('contact') }}" class="btn-primary text-sm py-2 px-5">Get A Quote</a>
+                    <button type="button" class="btn-primary text-sm py-2 px-5" data-open-consultancy>Book For Consultancy</button>
                 </div>
 
                 <!-- Mobile Hamburger -->
@@ -716,52 +730,52 @@
         <div class="mobile-menu-panel">
             <div class="mobile-menu-group">
                 <div class="mobile-menu-list">
-                    <a href="{{ route('home') }}">Home</a>
-                    <a href="{{ route('about') }}">About</a>
+                    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
                 </div>
             </div>
 
             <div class="mobile-menu-group">
                 <div class="mobile-menu-heading">Tax</div>
                 <div class="mobile-menu-list">
-                    <a href="{{ route('individual-tax') }}">Individual TAX Return (ITR)</a>
-                    <a href="{{ route('company-tax') }}">Company TAX Return (CTR)</a>
-                    <a href="{{ route('partnership-tax') }}">Partnership TAX Return (PTR)</a>
-                    <a href="{{ route('trust-tax') }}">Trust TAX Return (TTR)</a>
+                    <a href="{{ route('service.tax') }}" class="{{ request()->routeIs('service.tax') ? 'active' : '' }}">Individual TAX Return (ITR)</a>
+                    <a href="#">Company TAX Return (CTR)</a>
+                    <a href="#">Partnership TAX Return (PTR)</a>
+                    <a href="#">Trust TAX Return (TTR)</a>
                 </div>
             </div>
 
             <div class="mobile-menu-group">
                 <div class="mobile-menu-heading">Bookkeeping</div>
                 <div class="mobile-menu-list">
-                    <a href="{{ route('businessActivityStatement') }}">Business Activity Statement</a>
-                    <a href="{{ route('payrollManagement') }}">Payroll Management And Superannuation</a>
-                    <a href="{{ route('bookkeepingServices') }}">Bookkeeping Services</a>
+                    <a href="{{ route('service.bookkeeping') }}" class="{{ request()->routeIs('service.bookkeeping') ? 'active' : '' }}">Business Activity Statement</a>
+                    <a href="#">Payroll Management And Superannuation</a>
+                    <a href="#">Bookkeeping Services</a>
                 </div>
             </div>
 
             <div class="mobile-menu-group">
                 <div class="mobile-menu-heading">Accounting</div>
                 <div class="mobile-menu-list">
-                    <a href="{{ route('services') }}">Buying And Selling A Business</a>
-                    <a href="{{ route('services') }}">Business Succession Planning</a>
-                    <a href="{{ route('services') }}">Trusts And The Preparation Of Tax Returns For Trusts</a>
-                    <a href="{{ route('services') }}">ATO Representation</a>
-                    <a href="{{ route('services') }}">Tax Preparation And Planning</a>
-                    <a href="{{ route('services') }}">Financial Forecasts And Projections</a>
-                    <a href="{{ route('services') }}">Reviews And Compilations</a>
-                    <a href="{{ route('services') }}">Consulting Services</a>
+                    <a href="{{ route('service.accounting') }}" class="{{ request()->routeIs('service.accounting') ? 'active' : '' }}">Buying And Selling A Business</a>
+                    <a href="#">Business Succession Planning</a>
+                    <a href="#">Trusts And The Preparation Of Tax Returns For Trusts</a>
+                    <a href="#">ATO Representation</a>
+                    <a href="#">Tax Preparation And Planning</a>
+                    <a href="#">Financial Forecasts And Projections</a>
+                    <a href="#">Reviews And Compilations</a>
+                    <a href="#">Consulting Services</a>
                 </div>
             </div>
 
             <div class="mobile-menu-group">
                 <div class="mobile-menu-list">
-                    <a href="{{ route('contact') }}">Contact Us</a>
+                    <a href="{{ route('about') }}" class="{{ request()->routeIs('about') ? 'active' : '' }}">About</a>
+                    <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact Us</a>
                 </div>
             </div>
 
             <div class="flex flex-col gap-4 mt-8">
-                <a href="{{ route('contact') }}" class="btn-primary text-center">Get A Quote</a>
+                <button type="button" class="btn-primary text-center" data-open-consultancy>Book For Consultancy</button>
             </div>
         </div>
     </div>
@@ -773,13 +787,69 @@
             <!-- App Content end-->
         </div>
 
+    <div id="consultancyModal" class="fixed inset-0 z-[120] hidden">
+        <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" data-close-consultancy></div>
+        <div class="relative flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="w-full max-w-2xl rounded-[2rem] border border-white/60 bg-white p-6 shadow-2xl shadow-slate-950/20 sm:p-8">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">Book For Consultancy</p>
+                        <h3 class="mt-2 text-2xl font-extrabold text-slate-950 sm:text-3xl">Submit your information for consultancy</h3>
+                        <p class="mt-3 text-sm leading-7 text-slate-600">Fill in your details and choose a subject for your consultancy request.</p>
+                    </div>
+                    <button type="button" class="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-700" data-close-consultancy aria-label="Close consultancy form">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <form action="{{ route('contact.store') }}" method="POST" class="mt-8 space-y-5">
+                    @csrf
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                        <div>
+                            <label for="consultancy_name" class="mb-2 block text-sm font-semibold text-slate-800">Name</label>
+                            <input id="consultancy_name" name="name" type="text" value="{{ old('name') }}" placeholder="Your full name" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20">
+                        </div>
+                        <div>
+                            <label for="consultancy_phone" class="mb-2 block text-sm font-semibold text-slate-800">Phone</label>
+                            <input id="consultancy_phone" name="phone" type="text" value="{{ old('phone') }}" placeholder="+61 400 000 000" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20">
+                        </div>
+                        <div>
+                            <label for="consultancy_email" class="mb-2 block text-sm font-semibold text-slate-800">Email</label>
+                            <input id="consultancy_email" name="email" type="email" value="{{ old('email') }}" placeholder="you@example.com" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20">
+                        </div>
+                        <div>
+                            <label for="consultancy_subject" class="mb-2 block text-sm font-semibold text-slate-800">Subject</label>
+                            <select id="consultancy_subject" name="service" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-900 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20">
+                                <option value="">Choose a subject</option>
+                                <option value="Accounting Services" {{ old('service') == 'Accounting Services' ? 'selected' : '' }}>Accounting Services</option>
+                                <option value="Tax Services" {{ old('service') == 'Tax Services' ? 'selected' : '' }}>Tax Services</option>
+                                <option value="Bookkeeping Services" {{ old('service') == 'Bookkeeping Services' ? 'selected' : '' }}>Bookkeeping Services</option>
+                                <option value="Company Registration" {{ old('service') == 'Company Registration' ? 'selected' : '' }}>Company Registration</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="consultancy_message" class="mb-2 block text-sm font-semibold text-slate-800">Message</label>
+                        <textarea id="consultancy_message" name="message" rows="5" placeholder="Tell us what kind of consultancy support you need..." class="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20">{{ old('message') }}</textarea>
+                    </div>
+                    <button type="submit" class="inline-flex w-full items-center justify-center rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:bg-[var(--accent-dark)]">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
   <!-- Footer Section -->
   <footer class="relative overflow-hidden bg-slate-950 text-white pt-20 pb-8">
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.18),_transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(12,74,110,0.35),_transparent_35%)]"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid gap-8 lg:grid-cols-[1fr_0.72fr] items-start mb-12">
         <div class="rounded-[2rem] border border-white/10 bg-white/5 backdrop-blur-xl p-8 sm:p-10">
-          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Ascension Accounting</p>
+          <div class="flex items-center gap-3">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-2 shadow-md">
+              <img src="{{ asset('logo/logo.png') }}" alt="Ascension Accounting logo" class="h-8 w-8 object-contain">
+            </span>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Ascension Accounting</p>
+          </div>
           <p class="mt-4 max-w-2xl text-slate-300 leading-relaxed">
             Creating the best accounting solution with reliable support for tax, bookkeeping, and accounting services across Australia.
           </p>
@@ -844,7 +914,7 @@
           <ul class="mt-5 space-y-3 text-sm text-slate-300">
             <li><a href="{{ route('services') }}" class="hover:text-white transition-colors">Accounting Services</a></li>
             <li><a href="{{ route('services') }}" class="hover:text-white transition-colors">Tax Services</a></li>
-            <li><a href="{{ route('bookkeepingServices') }}" class="hover:text-white transition-colors">Bookkeeping Services</a></li>
+            <li><a href="{{ route('services') }}" class="hover:text-white transition-colors">Bookkeeping Services</a></li>
             <li><a href="{{ route('services') }}" class="hover:text-white transition-colors">Company Registration</a></li>
           </ul>
         </div>
@@ -879,7 +949,26 @@
       const navbar = document.getElementById('navbar');
       const hamburger = document.getElementById('hamburger');
       const mobileMenu = document.getElementById('mobileMenu');
+      const consultancyModal = document.getElementById('consultancyModal');
+      const consultancyTriggers = document.querySelectorAll('[data-open-consultancy]');
+      const consultancyClosers = document.querySelectorAll('[data-close-consultancy]');
       const reveals = document.querySelectorAll('.reveal');
+
+      const syncBodyOverflow = () => {
+          const menuOpen = mobileMenu.classList.contains('active');
+          const modalOpen = !consultancyModal.classList.contains('hidden');
+          document.body.style.overflow = menuOpen || modalOpen ? 'hidden' : '';
+      };
+
+      const openConsultancyModal = () => {
+          consultancyModal.classList.remove('hidden');
+          syncBodyOverflow();
+      };
+
+      const closeConsultancyModal = () => {
+          consultancyModal.classList.add('hidden');
+          syncBodyOverflow();
+      };
 
       // Navbar scroll effect
       window.addEventListener('scroll', () => {
@@ -894,7 +983,7 @@
       hamburger.addEventListener('click', () => {
           hamburger.classList.toggle('active');
           mobileMenu.classList.toggle('active');
-          document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+          syncBodyOverflow();
       });
 
       // Close mobile menu on link click
@@ -902,8 +991,26 @@
           link.addEventListener('click', () => {
               hamburger.classList.remove('active');
               mobileMenu.classList.remove('active');
-              document.body.style.overflow = '';
+              syncBodyOverflow();
           });
+      });
+
+      consultancyTriggers.forEach(trigger => {
+          trigger.addEventListener('click', () => {
+              hamburger.classList.remove('active');
+              mobileMenu.classList.remove('active');
+              openConsultancyModal();
+          });
+      });
+
+      consultancyClosers.forEach(trigger => {
+          trigger.addEventListener('click', closeConsultancyModal);
+      });
+
+      document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !consultancyModal.classList.contains('hidden')) {
+              closeConsultancyModal();
+          }
       });
 
       // Intersection Observer for reveals

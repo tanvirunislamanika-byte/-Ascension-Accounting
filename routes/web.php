@@ -69,13 +69,15 @@ Route::get('clients', [HomePageController::class, 'clients'])->name('clients');
 Route::get('contact', [HomePageController::class, 'contact'])->name('contact');
 Route::post('contact', [HomePageController::class, 'contact_store'])->name('contact.store');
 
-Route::get('individual-tax', [HomePageController::class, 'individualTax'])->name('individual-tax');
-Route::get('company-tax', [HomePageController::class, 'companyTax'])->name('company-tax');
-Route::get('partnership-tax', [HomePageController::class, 'partnershipTax'])->name('partnership-tax');
-Route::get('trust-tax', [HomePageController::class, 'trustTax'])->name('trust-tax');
-Route::get('business-activity-statement', [HomePageController::class, 'businessActivityStatement'])->name('businessActivityStatement');
-Route::get('payroll-management', [HomePageController::class, 'payrollManagement'])->name('payrollManagement');
-Route::get('bookkeeping-services', [HomePageController::class, 'bookkeepingServices'])->name('bookkeepingServices');
+
+Route::get('tax', [HomePageController::class, 'tax'])->name('service.tax');
+Route::get('bookkeeping', [HomePageController::class, 'bookkeeping'])->name('service.bookkeeping');
+Route::get('accounting', [HomePageController::class, 'accounting'])->name('service.accounting');
+
+
+
+
+
 
 
 

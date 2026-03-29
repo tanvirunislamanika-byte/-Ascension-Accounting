@@ -119,26 +119,22 @@ class HomePageController extends Controller
     return redirect()->back()->with('success', 'Your contact request has been submitted successfully!');
 }
 
-    public function individualTax(){
-        return view("Pages.Tax.individualTax");
+    public function tax(){
+        $data = [];
+        $data['configer'] = Configer::latest()->first();
+        return view("Pages.Tax.index", $data);
     }
-    public function companyTax(){
-        return view("Pages.Tax.companyTax");
+    public function bookkeeping(){
+        $data = [];
+        $data['configer'] = Configer::latest()->first();
+        return view("Pages.Bookkeeping.index", $data);
     }
-    public function partnershipTax(){
-        return view("Pages.Tax.partnershipTax");
-    }
-    public function trustTax(){
-        return view("Pages.Tax.trustTax");
-    }
-    public function businessActivityStatement(){
-        return view("Pages.Bookkeeping.reporting");
-    }
-    public function payrollManagement(){
-        return view("Pages.Bookkeeping.payroll");
-    }
-    public function bookkeepingServices(){
-        return view("Pages.Bookkeeping.reporting");
+
+
+    public function accounting(){
+        $data = [];
+        $data['configer'] = Configer::latest()->first();
+        return view("Pages.Accounting.index", $data);
     }
 }
 
