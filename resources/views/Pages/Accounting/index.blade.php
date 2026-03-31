@@ -238,7 +238,7 @@
     </section>
 
     <section class="py-24 bg-white">
-        <div class="mx-auto max-w-[100rem] px-3 sm:px-4 lg:px-6">
+        <div class="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6">
             <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0C4A6E] via-[#075985] to-sky-700 px-6 py-16 text-center shadow-2xl shadow-sky-100/80 md:px-12 md:py-18 lg:px-24 lg:py-20">
                 <div class="absolute top-0 right-0 h-80 w-80 rounded-full bg-white/10 blur-3xl"></div>
                 <div class="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-cyan-200/20 blur-3xl"></div>

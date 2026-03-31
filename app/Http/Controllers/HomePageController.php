@@ -12,6 +12,7 @@ use App\Models\Testimonial;
 use App\Models\About;
 use App\Models\Reason;
 use App\Models\Contact;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
@@ -137,4 +138,3 @@ class HomePageController extends Controller
         return view("Pages.Accounting.index", $data);
     }
 }
-

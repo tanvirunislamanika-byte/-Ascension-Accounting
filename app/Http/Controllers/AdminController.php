@@ -11,6 +11,7 @@ use App\Models\About;
 use App\Models\Contact;
 use App\Models\Reason;
 use App\Models\Testimonial;
+use App\Models\ServiceDetail;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
@@ -18,6 +19,19 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
+    public function switchLanguage($locale)
+    {
+        $supportedLocales = ['en', 'bn'];
+
+        if (! in_array($locale, $supportedLocales, true)) {
+            $locale = config('app.locale', 'en');
+        }
+
+        session()->put('locale', $locale);
+
+        return redirect()->back();
+    }
+
     public function index()
     {
         $admins = Admin::latest()->get();
@@ -115,7 +129,46 @@ class AdminController extends Controller
 
         return redirect()->back()->with('success', 'Service deleted successfully.');
     }
-    
+
+    public function service_show(Service $service)
+    {
+        $data = [];
+        $data['service'] = $service;
+        $data['services'] = Service::where('id', '!=', $service->id)->latest()->take(3)->get();
+        // dd('sfasdf');
+
+        return view("Backend.Pages.Services.service-details", $data);
+    }
+
+    public function service_details_update(Request $request, Service $service)
+    {
+        $request->validate([
+            'page_title' => 'required|string|max:255',
+            'page_intro' => 'required|string',
+            'detail_heading' => 'required|string|max:255',
+            'detail_content' => 'required|string',
+            'detail_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
+        ]);
+
+        $service->page_title = $request->page_title;
+        $service->page_intro = $request->page_intro;
+        $service->detail_heading = $request->detail_heading;
+        $service->detail_content = $request->detail_content;
+
+        if ($request->hasFile('detail_image')) {
+            if ($service->detail_image && \Storage::disk('public')->exists($service->detail_image)) {
+                \Storage::disk('public')->delete($service->detail_image);
+            }
+
+            $file = $request->file('detail_image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $service->detail_image = $file->storeAs('uploads/services/details', $filename, 'public');
+        }
+
+        $service->save();
+
+        return redirect()->back()->with('success', 'Service details updated successfully.');
+    }
 
 
     public function clients()
@@ -307,11 +360,8 @@ public function aboutUpdate(Request $request)
         return view('Backend.Pages.Contact.index', compact('contact'));    
     }
 
-     
 
-    
-
-    
+   
 
 
 
@@ -367,8 +417,8 @@ public function reasons_create()
         'success' => true
     ]);
 }
+
+
 }
-
-
 
 

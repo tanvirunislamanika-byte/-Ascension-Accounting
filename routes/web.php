@@ -8,7 +8,6 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Sms\EmailController;
 use App\Http\Controllers\Sms\SmsController;
 use App\Http\Controllers\UserDashboardController;
-use App\Http\Controllers\LanguageController;
 use App\Models\Contact;
 
 use Illuminate\Support\Facades\DB;
@@ -59,7 +58,7 @@ Route::get('otp-resend', [SmsController::class, 'resend'])->name('otp.resend');
 //     return redirect()->back();
 // });
 // This is for name route
-Route::get('/language/{locale}', [LanguageController::class, 'switch'])->name('language.switch');
+Route::get('/language/{locale}', [AdminController::class, 'switchLanguage'])->name('language.switch');
 // _____________________ for changing language (Page Translation)
 
 Route::get('/', [HomePageController::class, 'index'])->name('home');
@@ -119,6 +118,13 @@ Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function
     Route::get('/admin-services-edit/{service_id}', [AdminController::class, 'services_edit'])->name('services.edit');
     Route::put('/admin-services-update/{service_id}', [AdminController::class, 'services_update'])->name('services.update');
     Route::delete('/admin-services-destroy/{service}', [AdminController::class, 'services_destroy'])->name('services.destroy');
+    Route::get('/admin-services-show/{service}', [AdminController::class, 'service_show'])->name('services.show');
+    Route::put('services/{service}/details', [AdminController::class, 'service_details_update'])->name('services.details.update');
+    Route::get('service-details/create', [AdminController::class, 'create'])->name('service-details.create');
+    Route::post('service-details/store', [AdminController::class, 'store'])->name('service-details.store');
+
+
+   
 
     Route::get('/admin-clients', [AdminController::class, 'clients'])->name('clients');
     Route::get('/clients/create', [AdminController::class, 'clients_create'])->name('clients.create');
@@ -148,9 +154,13 @@ Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function
 
 });
 
+Route::middleware('auth:admin')
+    ->get('/admin/admin-services-show/{service}', [AdminController::class, 'service_show'])
+    ->name('admin.services.show');
+
 
 Route::prefix('dashboard')->middleware('auth:web')->group(function () {
-    Route::get('/language/{locale}', [LanguageController::class, 'switch'])->name('dashbaord.language.switch');
+    Route::get('/language/{locale}', [AdminController::class, 'switchLanguage'])->name('dashbaord.language.switch');
 
     // Dashboard
     Route::get('/', [UserDashboardController::class, 'index'])->name('dashboard');

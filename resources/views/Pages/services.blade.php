@@ -20,7 +20,7 @@
 
                 <!-- CARD 1: Income Tax -->
                  @foreach($services as $service)
-                <a href="{{ $service->link }}" target="_blank" class="bg-white rounded-xl border border-gray-300 p-8 hover:-translate-y-2 hover:shadow-2xl hover:border-blue-500 transition-all duration-300 flex flex-col items-center text-center group">
+                <a href="{{ url('/services/' . $service->id) }}" class="bg-white rounded-xl border border-gray-300 p-8 hover:-translate-y-2 hover:shadow-2xl hover:border-blue-500 transition-all duration-300 flex flex-col items-center text-center group">
                     <!-- Centered Large Icon -->
                     <div class="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center text-blue-600 mb-6 shadow-sm group-hover:scale-110 transition-transform duration-300">
                        <img class="w-full h-full" src="{{ asset('storage/' . $service->logo) }}" alt="">                    </div>

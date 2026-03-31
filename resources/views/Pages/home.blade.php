@@ -59,18 +59,18 @@
 
                 <!-- CTA Buttons -->
                 <div class="reveal flex flex-wrap gap-4 justify-center lg:justify-start mb-12" data-delay="300">
-                    <button class="btn-primary text-base py-3 px-8">
+                    <button type="button" class="btn-primary text-base py-3 px-8" data-open-consultancy>
                         Get Started Free
                         <svg class="inline-block ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                         </svg>
                     </button>
                     <button class="btn-secondary text-base py-3 px-8">
-                        <svg class="inline-block mr-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <i class="fa-solid fa-phone"></i>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
-                        Watch Demo
+                        Contact Us
                     </button>
                 </div>
 
@@ -346,7 +346,7 @@
 
 <!-- CONTACT CTA SECTION -->
 <section class="py-24 bg-white">
-    <div class="max-w-[100rem] mx-auto px-3 sm:px-4 lg:px-6">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
         <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0C4A6E] via-[#075985] to-sky-700 px-6 py-16 md:px-12 md:py-18 lg:px-24 lg:py-20 text-center shadow-2xl shadow-sky-100/80">
             <div class="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
             <div class="absolute bottom-0 left-0 w-72 h-72 bg-cyan-200/20 rounded-full blur-3xl"></div>

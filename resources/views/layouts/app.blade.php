@@ -177,6 +177,10 @@
           box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.14);
       }
 
+      .mobile-home-link {
+          display: none;
+      }
+
       .nav-item {
           position: relative;
       }
@@ -465,6 +469,7 @@
           }
 
           .navbar {
+              top: 2px;
               padding: 12px 0;
           }
 
@@ -473,8 +478,50 @@
               padding: 6px 8px;
           }
 
+          .navbar .max-w-7xl {
+              padding-left: 12px;
+              padding-right: 12px;
+          }
+
+          .brand-link {
+              gap: 10px;
+              padding-left: 8px;
+              min-width: 0;
+          }
+
+          .brand-name {
+              font-size: 14px;
+              line-height: 1.2;
+          }
+
+          .hamburger {
+              margin-right: 8px;
+              flex-shrink: 0;
+          }
+
+          .mobile-home-link {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              padding: 8px 14px;
+              border-radius: 999px;
+              background: rgba(16, 185, 129, 0.12);
+              color: var(--accent-dark);
+              font-size: 13px;
+              font-weight: 700;
+              line-height: 1;
+              white-space: nowrap;
+              box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.14);
+          }
+
           .hero-section {
               padding-top: 56px;
+          }
+      }
+
+      @media (max-width: 420px) {
+          .brand-name {
+              display: none;
           }
       }
 
@@ -612,10 +659,193 @@
           background: linear-gradient(180deg, var(--accent) 0%, var(--accent-light) 100%);
           border-radius: 3px 3px 0 0;
       }
+
+      .sticky-contact {
+          position: fixed;
+          right: 22px;
+          bottom: 22px;
+          z-index: 115;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 12px;
+      }
+
+      .sticky-social-list {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          align-items: flex-end;
+      }
+
+      .sticky-social-link {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 48px;
+          height: 48px;
+          border-radius: 999px;
+          color: #fff;
+          text-decoration: none;
+          box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .sticky-social-link > i,
+      .sticky-contact-button > i {
+          position: relative;
+          z-index: 2;
+      }
+
+      .sticky-social-link:hover {
+          transform: translateY(-2px) scale(1.04);
+          box-shadow: 0 18px 34px rgba(15, 23, 42, 0.2);
+      }
+
+      .sticky-social-facebook {
+          background: linear-gradient(135deg, #1877f2 0%, #145dd8 100%);
+      }
+
+      .sticky-social-twitter {
+          background: linear-gradient(135deg, #1d9bf0 0%, #0c7abf 100%);
+      }
+
+      .sticky-social-youtube {
+          background: linear-gradient(135deg, #ff2d2d 0%, #d91515 100%);
+      }
+
+      .sticky-social-ring,
+      .sticky-social-ring::before,
+      .sticky-social-ring::after {
+          position: absolute;
+          inset: -6px;
+          border-radius: 999px;
+      }
+
+      .sticky-social-ring {
+          pointer-events: none;
+          display: none;
+      }
+
+      .sticky-social-ring::before,
+      .sticky-social-ring::after {
+          content: '';
+          border: 2px solid rgba(255, 255, 255, 0.45);
+          animation: stickyRipple 2.2s ease-out infinite;
+      }
+
+      .sticky-social-ring::after {
+          animation-delay: 1.3s;
+      }
+
+      .sticky-contact-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          text-decoration: none;
+      }
+
+      .sticky-contact-button {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 64px;
+          height: 64px;
+          border-radius: 999px;
+          background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+          color: #fff;
+          box-shadow: 0 18px 35px rgba(5, 150, 105, 0.28);
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .sticky-contact-button:hover {
+          transform: translateY(-3px) scale(1.03);
+          box-shadow: 0 24px 44px rgba(5, 150, 105, 0.34);
+      }
+
+      .sticky-contact-ring,
+      .sticky-contact-ring::before,
+      .sticky-contact-ring::after {
+          position: absolute;
+          inset: -8px;
+          border-radius: 999px;
+      }
+
+      .sticky-contact-ring {
+          pointer-events: none;
+      }
+
+      .sticky-contact-ring::before,
+      .sticky-contact-ring::after {
+          content: '';
+          border: 2px solid rgba(16, 185, 129, 0.42);
+          animation: stickyRipple 2.2s ease-out infinite;
+      }
+
+      .sticky-contact-ring::after {
+          animation-delay: 1.3s;
+      }
+
+      .sticky-contact-label {
+          display: inline-flex;
+          align-items: center;
+          padding: 10px 16px;
+          border-radius: 999px;
+          background: rgba(15, 23, 42, 0.92);
+          color: #fff;
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+          backdrop-filter: blur(10px);
+      }
+
+      @keyframes stickyRipple {
+          0% {
+              transform: scale(0.85);
+              opacity: 0.95;
+          }
+
+          100% {
+              transform: scale(1.55);
+              opacity: 0;
+          }
+      }
+
+      @media (max-width: 767px) {
+          .sticky-contact {
+              right: 16px;
+              bottom: 88px;
+          }
+
+          .sticky-social-link {
+              width: 44px;
+              height: 44px;
+          }
+
+          .sticky-contact-button {
+              width: 58px;
+              height: 58px;
+          }
+
+          .sticky-contact-label {
+              display: none;
+          }
+      }
   </style>
 </head>
 <body class="bg-slate-50 font-sans antialiased">
-
+@php
+    $configer = App\Models\Configer::latest()->first();
+    $logo = $configer->logo ?? null;
+    $stickyPhone = preg_replace('/\D+/', '', $configer->contact_num ?? '0497823363');
+    $stickyPhoneHref = $stickyPhone ?: '0497823363';
+    $stickyFacebook = $configer->facebook ?: '#';
+    $stickyTwitter = $configer->twitter ?: '#';
+    $stickyYoutube = $configer->youtube ?: '#';
+@endphp
   <!-- Top Bar -->
   <div class="topbar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -647,19 +877,28 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="nav-glass flex items-center justify-between">
                 <!-- Logo -->
-                <a href="{{ route('home') }}" class="flex items-center gap-3 px-4">
+                <a href="{{ route('home') }}" class="brand-link flex items-center gap-3 px-4">
                     <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-2 shadow-md">
                         <img src="{{ asset('logo/logo.png') }}" alt="Ascension Accounting logo" class="h-8 w-8 object-contain">
                     </span>
-                    <span class="font-bold text-lg text-[var(--text-primary)]"><span class="text-[var(--accent-dark)]">Ascension</span> Accounting</span>
+                    @php
+                        $nameParts = preg_split('/\s+/', trim($configer->name ?? ''), -1, PREG_SPLIT_NO_EMPTY);
+                        $firstNamePart = $nameParts[0] ?? '';
+                        $remainingNamePart = implode(' ', array_slice($nameParts, 1));
+                    @endphp
+                    <span class="brand-name font-bold text-lg text-[var(--text-primary)]">
+                        <span class="text-[var(--accent-dark)]">{{ $firstNamePart }}</span>{{ $remainingNamePart ? ' ' . $remainingNamePart : '' }}
+                    </span>
                 </a>
+
+                <a href="{{ route('home') }}" class="mobile-home-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">Home</a>
 
                 <!-- Nav Links -->
                 <div class="hidden lg:flex items-center">
                     <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">Home</a>
 
                     <div class="nav-item">
-                        <a href="{{ route('services') }}" class="nav-link nav-link-dropdown {{ request()->routeIs('services', 'service.tax') ? 'nav-link-active' : '' }}">
+                        <a href="#" class="nav-link nav-link-dropdown {{ request()->routeIs('services', 'service.tax') ? 'nav-link-active' : '' }}">
                             Tax
                             <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -674,7 +913,7 @@
                     </div>
 
                     <div class="nav-item">
-                        <a href="{{ route('services') }}" class="nav-link nav-link-dropdown {{ request()->routeIs('service.bookkeeping') ? 'nav-link-active' : '' }}">
+                        <a href="#" class="nav-link nav-link-dropdown {{ request()->routeIs('service.bookkeeping') ? 'nav-link-active' : '' }}">
                             Bookkeeping
                             <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -688,7 +927,7 @@
                     </div>
 
                     <div class="nav-item">
-                        <a href="{{ route('services') }}" class="nav-link nav-link-dropdown {{ request()->routeIs('service.accounting') ? 'nav-link-active' : '' }}">
+                        <a href="#" class="nav-link nav-link-dropdown {{ request()->routeIs('service.accounting') ? 'nav-link-active' : '' }}">
                             Accounting
                             <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -944,6 +1183,30 @@
       </div>
     </div>
   </footer>
+  <div class="sticky-contact" aria-label="Sticky social links">
+    <div class="sticky-social-list">
+      <a href="{{ $stickyFacebook }}" target="_blank" rel="noopener noreferrer" class="sticky-social-link sticky-social-facebook" aria-label="Visit Facebook">
+        <span class="sticky-social-ring"></span>
+        <i class="fa-brands fa-facebook-f text-lg"></i>
+      </a>
+      <a href="{{ $stickyTwitter }}" target="_blank" rel="noopener noreferrer" class="sticky-social-link sticky-social-twitter" aria-label="Visit Twitter">
+        <span class="sticky-social-ring"></span>
+        <i class="fa-brands fa-twitter text-lg"></i>
+      </a>
+      <a href="{{ $stickyYoutube }}" target="_blank" rel="noopener noreferrer" class="sticky-social-link sticky-social-youtube" aria-label="Visit YouTube">
+        <span class="sticky-social-ring"></span>
+        <i class="fa-brands fa-youtube text-lg"></i>
+      </a>
+    </div>
+
+    <a href="https://wa.me/{{ $stickyPhoneHref }}" target="_blank" rel="noopener noreferrer" class="sticky-contact-cta" aria-label="Chat with us on WhatsApp">
+      <span class="sticky-contact-label">Chat With Us</span>
+      <span class="sticky-contact-button">
+        <span class="sticky-contact-ring"></span>
+        <i class="fa-brands fa-whatsapp text-[1.9rem]"></i>
+      </span>
+    </a>
+  </div>
   <script>
       // Initialize elements
       const navbar = document.getElementById('navbar');
