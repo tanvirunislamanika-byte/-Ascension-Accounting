@@ -67,7 +67,7 @@
     <section class="bg-slate-50 py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-3xl text-center">
-                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
+                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
                     Overview
                 </span>
                 <h2 class="mt-5 text-3xl font-extrabold text-[var(--text-primary)] md:text-4xl">
@@ -134,7 +134,7 @@
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-10 lg:grid-cols-[0.95fr_1.05fr]">
                 <div>
-                    <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
+                    <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
                         Key Considerations
                     </span>
                     <h2 class="mt-5 text-3xl font-extrabold leading-tight text-[var(--text-primary)] md:text-4xl">
@@ -185,7 +185,7 @@
     <section class="bg-slate-50 py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-3xl text-center">
-                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
+                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
                     Process Steps
                 </span>
                 <h2 class="mt-5 text-3xl font-extrabold text-[var(--text-primary)] md:text-4xl">

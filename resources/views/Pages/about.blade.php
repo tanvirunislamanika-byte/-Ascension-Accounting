@@ -9,7 +9,7 @@
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
                 <div>
-                    <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[var(--accent-dark)]">
+                    <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[var(--accent-dark)]">
                         About Us
                     </span>
                     <h1 class="mt-4 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-[var(--text-primary)]">
@@ -20,12 +20,13 @@
                         <p>
                             Our firm provides tailored solutions that meet the unique needs of each client, ensuring personalized attention and customized strategies. With a solid background in accounting and tax services, our firm brings a wealth of knowledge and experience, ensuring clients receive accurate and reliable advice.
                         </p>
-                        <p class="rounded-r-2xl border-l-4 border-[var(--accent)] bg-emerald-50 px-5 py-4 text-[var(--text-primary)]">
+                        <p class="rounded-r-2xl border-l-4 border-[var(--accent)] bg-[rgba(11,103,144,0.12)] px-5 py-4 text-[var(--text-primary)]">
                             Our firm prioritizes the client's interests, focusing on building long-term relationships based on trust and transparency. We stay up-to-date with the latest industry trends and technologies, offering innovative solutions that help clients streamline their processes and improve efficiency.
                         </p>
                     </div>
 
                     <div class="mt-10 grid grid-cols-2 gap-6">
+
                         <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
                             <h4 class="text-3xl font-bold text-[var(--text-primary)]">10+</h4>
                             <p class="mt-2 text-sm text-gray-500">Years Experience</p>
@@ -61,7 +62,7 @@
 
         <div class=" max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-12 items-start">
             <div class="text-slate-900">
-                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
+                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
                     Why Choose Us
                 </span>
                 <h2 class="mt-5 text-3xl md:text-4xl xl:text-5xl font-extrabold leading-tight text-[var(--text-primary)]">
@@ -112,15 +113,7 @@
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-4 rounded-3xl border border-slate-200 bg-white/80 px-5 py-4">
-                        <div class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet-100 text-violet-700">
-                            <i class="fas fa-check"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900">Technology-Driven Delivery</h3>
-                            <p class="mt-1 text-sm leading-7 text-slate-600">Modern tools, speech recognition, and IT innovation improve speed, efficiency, and accuracy.</p>
-                        </div>
-                    </div>
+                   
 
                     <div class="flex items-start gap-4 rounded-3xl border border-slate-200 bg-white/80 px-5 py-4">
                         <div class="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-700">

@@ -12,16 +12,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
       :root {
-          --bg-primary: #ffffff;
+          --bg-primary: #add8e6;
           --bg-secondary: #f8fafc;
           --bg-card: #ffffff;
           --border: rgba(0, 0, 0, 0.06);
           --text-primary: #0f172a;
           --text-secondary: #64748b;
-          --accent: #10b981;
-          --accent-dark: #059669;
-          --accent-light: #34d399;
-          --accent-glow: rgba(16, 185, 129, 0.2);
+          --accent: #0B6790;
+          --accent-dark: #094f70;
+          --accent-light: #3b90b2;
+          --accent-glow: rgba(11, 103, 144, 0.2);
       }
 
       * {
@@ -173,8 +173,8 @@
 
       .nav-link-active {
           color: var(--accent-dark);
-          background: rgba(16, 185, 129, 0.12);
-          box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.14);
+          background: rgba(11, 103, 144, 0.12);
+          box-shadow: inset 0 0 0 1px rgba(11, 103, 144, 0.14);
       }
 
       .mobile-home-link {
@@ -227,12 +227,12 @@
 
       .dropdown-link:hover {
           color: var(--text-primary);
-          background: rgba(16, 185, 129, 0.08);
+          background: rgba(11, 103, 144, 0.08);
       }
 
       .dropdown-link-active {
           color: var(--accent-dark);
-          background: rgba(16, 185, 129, 0.12);
+          background: rgba(11, 103, 144, 0.12);
       }
 
       .dropdown-caret {
@@ -376,8 +376,8 @@
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          background: rgba(16, 185, 129, 0.1);
-          border: 1px solid rgba(16, 185, 129, 0.2);
+          background: rgba(11, 103, 144, 0.1);
+          border: 1px solid rgba(11, 103, 144, 0.2);
           color: var(--accent-dark);
           padding: 6px 16px;
           border-radius: 50px;
@@ -505,13 +505,13 @@
               justify-content: center;
               padding: 8px 14px;
               border-radius: 999px;
-              background: rgba(16, 185, 129, 0.12);
+              background: rgba(11, 103, 144, 0.12);
               color: var(--accent-dark);
               font-size: 13px;
               font-weight: 700;
               line-height: 1;
               white-space: nowrap;
-              box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.14);
+              box-shadow: inset 0 0 0 1px rgba(11, 103, 144, 0.14);
           }
 
           .hero-section {
@@ -1087,7 +1087,7 @@
             <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-white p-2 shadow-md">
               <img src="{{ asset('logo/logo.png') }}" alt="Ascension Accounting logo" class="h-8 w-8 object-contain">
             </span>
-            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Ascension Accounting</p>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-sky-300">Ascension Accounting</p>
           </div>
           <p class="mt-4 max-w-2xl text-slate-300 leading-relaxed">
             Creating the best accounting solution with reliable support for tax, bookkeeping, and accounting services across Australia.
@@ -1095,27 +1095,27 @@
 
           <div class="mt-8 space-y-5">
             <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-5">
-              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">Address</p>
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Address</p>
               <p class="mt-3 text-sm leading-7 text-slate-200">18 Hillcrest Street Wiley Park NSW 2195<br>Australia.</p>
             </div>
 
             <div class="grid gap-4 sm:grid-cols-2">
               <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-5">
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">Contact</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Contact</p>
                 <a href="mailto:info@ascension-accounting.com.au" class="mt-3 block text-sm leading-7 text-slate-200 hover:text-white transition-colors">info@ascension-accounting.com.au</a>
                 <a href="tel:0497823363" class="block text-sm leading-7 text-slate-200 hover:text-white transition-colors">0497823363</a>
               </div>
 
               <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-5">
-                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">Follow Us On</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Follow Us On</p>
                 <div class="mt-4 flex flex-wrap gap-3">
-                  <a href="#" aria-label="Facebook" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-white">
+                  <a href="#" aria-label="Facebook" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white">
                     <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.24 0-1.62.77-1.62 1.55v1.86h2.76l-.44 2.9h-2.32V22c4.78-.75 8.43-4.91 8.43-9.93z"/></svg>
                   </a>
-                  <a href="#" aria-label="Instagram" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-white">
+                  <a href="#" aria-label="Instagram" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white">
                     <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 6.86A5.14 5.14 0 1 1 6.86 12 5.14 5.14 0 0 1 12 6.86zm0 1.8A3.34 3.34 0 1 0 15.34 12 3.34 3.34 0 0 0 12 8.66z"/></svg>
                   </a>
-                  <a href="#" aria-label="LinkedIn" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-emerald-400/40 hover:bg-emerald-400/10 hover:text-white">
+                  <a href="#" aria-label="LinkedIn" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white">
                     <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3A2.01 2.01 0 1 0 5.3 7.02 2.01 2.01 0 0 0 5.25 3zm6.85 5.5H8.82V20h3.28v-6.03c0-1.59.3-3.13 2.28-3.13 1.95 0 1.97 1.82 1.97 3.23V20h3.29v-6.6c0-3.24-.7-5.73-4.49-5.73-1.82 0-3.04 1-3.54 1.95h-.05V8.5z"/></svg>
                   </a>
                 </div>

@@ -120,8 +120,12 @@ Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function
     Route::delete('/admin-services-destroy/{service}', [AdminController::class, 'services_destroy'])->name('services.destroy');
     Route::get('/admin-services-show/{service}', [AdminController::class, 'service_show'])->name('services.show');
     Route::put('services/{service}/details', [AdminController::class, 'service_details_update'])->name('services.details.update');
-    Route::get('service-details/create', [AdminController::class, 'create'])->name('service-details.create');
-    Route::post('service-details/store', [AdminController::class, 'store'])->name('service-details.store');
+    Route::get('service-details-index/{service_id}', [AdminController::class, 'service_details_index'])->name('services.details');
+    Route::get('service-details-create/{service_id}', [AdminController::class, 'service_details_create'])->name('services.details.create');
+    Route::post('service-details/store', [AdminController::class, 'serviceDetailStore'])->name('service-details.store');
+    Route::get('service-details-edit/{detail_id}', [AdminController::class, 'serviceDetailEdit'])->name('service-details.edit');
+    Route::put('service-details/update/{detail_id}', [AdminController::class, 'serviceDetailUpdate'])->name('service-details.update');
+    Route::delete('service-details/destroy/{detail_id}', [AdminController::class, 'serviceDetailDestroy'])->name('service-details.destroy');
 
 
    

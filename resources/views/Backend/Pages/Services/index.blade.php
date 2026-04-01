@@ -135,7 +135,7 @@
                                     <td class="px-6 py-5">
                                         <div class="flex items-center justify-end gap-2">
                                             <a
-                                                href="{{ route('admin.services.edit', $service->id) }}"
+                                                href="{{ route('admin.services.details', $service->id) }}"
                                                 class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-bold text-sky-700 transition hover:bg-sky-100"
                                             >
                                                 <i class="fa-solid fa-eye text-xs"></i>

@@ -78,7 +78,7 @@
                 <div class="reveal flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start" data-delay="400">
                     <div class="avatar-stack">
                         <div class="avatar bg-gradient-to-br from-blue-500 to-purple-600"></div>
-                        <div class="avatar bg-gradient-to-br from-green-500 to-teal-600"></div>
+                        <div class="avatar bg-gradient-to-br from-blue-400 to-cyan-500"></div>
                         <div class="avatar bg-gradient-to-br from-orange-500 to-red-600"></div>
                         <div class="avatar bg-gradient-to-br from-pink-500 to-rose-600"></div>
                         <div class="avatar bg-[var(--accent)] flex items-center justify-center text-xs font-bold text-white">+2k</div>
@@ -111,12 +111,12 @@
                     </div>
                 </div>
 
-                <!-- Main Dashboard Image -->
+                <!-- Main Dashboard Image (Accounting/Tax themed) -->
                 <div class="dashboard-mockup">
                     <div class="mockup-inner p-1">
                         <img 
-                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" 
-                            alt="Dashboard Preview" 
+                            src="{{ asset('WhatsApp Image 2026-04-01 at 15.31.11.jpeg') }}" 
+                            alt="Ascension Accounting" 
                             class="rounded-2xl w-full h-auto"
                         >
                     </div>
@@ -126,7 +126,7 @@
                 <div class="floating-card floating-card-2 w-56">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-xs font-medium text-[var(--text-secondary)]">Total Revenue</span>
-                        <span class="text-xs text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-full">+24.5%</span>
+                        <span class="text-xs text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full">+24.5%</span>
                     </div>
                     <div class="text-2xl font-bold mb-3 text-[var(--text-primary)]">$124,500</div>
                     <div class="h-14 flex items-end gap-1.5">
@@ -143,7 +143,7 @@
                 <!-- Floating Card 3 -->
                 <div class="floating-card floating-card-3 px-5 py-3.5">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+                        <div class="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
                         <span class="text-sm font-semibold text-[var(--text-primary)]">Live: 142 Active Rentals</span>
                     </div>
                 </div>
@@ -156,13 +156,13 @@
  <!-- SERVICES SECTION -->
 <section id="services" class="py-24 bg-[aliceblue]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[var(--accent-dark)]">What We Do</span>
+        <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[var(--accent-dark)]">What We Do</span>
         <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4 mb-4">We provide the best services</h2>
         <p class="text-gray-600 max-w-4xl mx-auto mb-12 leading-relaxed">We handle your financial, accounting, and taxation needs so you can focus on growing your core business. Trust our local team of accounting experts to guide and support your business operations through the preparation and filing of company tax declarations, maintaining the company accounts, and provision of treasury services.</p>
         
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-emerald-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
                     <img src="{{ asset('Frontend/icons/services/taxes.png') }}" alt="Tax Services Icon" class="w-10 h-10 object-contain">
                 </div>
                 <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Tax Services</h3>
@@ -170,7 +170,7 @@
             </div>
 
             <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-sky-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
                     <img src="{{ asset('Frontend/icons/services/analysis.png') }}" alt="Accounting Services Icon" class="w-10 h-10 object-contain">
                 </div>
                 <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Accounting Services</h3>
@@ -178,7 +178,7 @@
             </div>
 
             <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-amber-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
                     <img src="{{ asset('Frontend/icons/services/bookkeeping.png') }}" alt="Bookkeeping Services Icon" class="w-10 h-10 object-contain">
                 </div>
                 <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Bookkeeping Services</h3>
@@ -186,7 +186,7 @@
             </div>
 
             <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-violet-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
                     <img src="{{ asset('Frontend/icons/services/communication.png') }}" alt="Consulting Services Icon" class="w-10 h-10 object-contain">
                 </div>
                 <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Consulting Services</h3>
@@ -194,7 +194,7 @@
             </div>
 
             <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center md:col-span-2 xl:col-span-1">
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-rose-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
                     <img src="{{ asset('Frontend/icons/services/company.png') }}" alt="Company Registration Icon" class="w-10 h-10 object-contain">
                 </div>
                 <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Company Registration</h3>
@@ -228,7 +228,7 @@
             </div>
 
             <div>
-                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
+                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
                     Why Choose Us
                 </span>
                 <h2 class="mt-5 text-4xl md:text-5xl font-extrabold leading-tight text-[var(--text-primary)]">
@@ -271,16 +271,6 @@
 
                     <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
                         <div class="flex items-center gap-3 mb-3">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
-                                <i class="fas fa-microchip text-xl"></i>
-                            </div>
-                            <h3 class="text-lg font-bold text-slate-900">Smart Technology</h3>
-                        </div>
-                        <p class="text-sm leading-7 text-slate-600">Speech recognition and modern IT tools improve efficiency, accuracy, and service delivery.</p>
-                    </div>
-
-                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
-                        <div class="flex items-center gap-3 mb-3">
                             <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-700">
                                 <i class="fas fa-chart-line text-xl"></i>
                             </div>
@@ -317,7 +307,7 @@
                 </div>
             </div>
             <div>
-                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[var(--accent-dark)]">About Us</span>
+                <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[var(--accent-dark)]">About Us</span>
                 <h2 class="mt-2 mb-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-[var(--text-primary)]">
                     We <span class="text-accent-gradient">execute
                     </span> our ideas from the start to finish.

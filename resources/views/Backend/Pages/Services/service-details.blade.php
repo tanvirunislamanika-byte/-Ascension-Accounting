@@ -1,118 +1,130 @@
 @extends('Backend.Layouts.master')
-@section('title', 'Service Details Form')
+@section('title', 'Service Details')
 @section('master-content')
 
 <div class="w-full px-6 py-8">
+    <!-- Header -->
     <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-sky-600">Admin Service Details</p>
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-sky-600">Service Details</p>
             <h1 class="mt-2 text-3xl font-extrabold text-slate-900">{{ $service->service_name }}</h1>
-            <p class="mt-2 text-sm text-slate-500">Fill out this form to manage the individual service details page content.</p>
+            <p class="mt-2 text-sm text-slate-500">Manage all details for this service</p>
         </div>
-        <a href="{{ route('admin.services') }}" class="inline-flex items-center rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100">
-            Back to Services
-        </a>
+        <div class="flex gap-3">
+            <a href="{{ route('admin.services') }}" class="inline-flex items-center rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100">
+                Back to Services
+            </a>
+            <a href="{{ route('admin.services.details.create', $service->id) }} " class="inline-flex items-center rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-700">
+                + Add Detail
+            </a>
+        </div>
     </div>
 
+    <!-- Success Message -->
     @if (session('success'))
         <div class="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-700">
             {{ session('success') }}
         </div>
     @endif
 
+    <!-- Error Message -->
     @if ($errors->any())
         <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700">
-            Please check the form fields and try again.
+            <p class="font-semibold">Please check the form fields and try again.</p>
+            <ul class="mt-2 list-inside list-disc">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
     @endif
 
-    <form action="{{ route('admin.services.details.update', $service->id) }}" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 gap-6">
-        @csrf
-        @method('PUT')
-
-        <div class="space-y-6 rounded-[2rem] border border-slate-200 bg-white p-8 shadow-sm">
-            <div>
-                <label for="page_title" class="mb-2 block text-sm font-semibold text-slate-800">Page Title</label>
-                <input id="page_title" name="page_title" type="text" value="{{ old('page_title', $service->page_title ?: $service->service_name) }}" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20">
-                @error('page_title')
-                    <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                @enderror
+    <!-- Details Table -->
+    <div class="rounded-[2rem] border border-slate-200 bg-white shadow-sm overflow-hidden">
+        @if ($details->count() > 0)
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b border-slate-200 bg-slate-50">
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">ID</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Page Title</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Content Heading</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Status</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Created At</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-900">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($details as $detail)
+                            <tr class="border-b border-slate-200 transition hover:bg-slate-50">
+                                <td class="px-6 py-4 text-sm text-slate-600">{{ $detail->id }}</td>
+                                <td class="px-6 py-4">
+                                    <div class="text-sm font-medium text-slate-900">{{ $detail->page_title }}</div>
+                                    @if ($detail->image)
+                                        <div class="mt-2 flex items-center gap-2">
+                                            <img src="{{ asset('storage/' . $detail->image) }}" alt="{{ $detail->page_title }}" class="h-10 w-10 rounded object-cover">
+                                        </div>
+                                    @endif
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="max-w-xs">
+                                        <p class="truncate text-sm text-slate-600">{{ $detail->content_heading }}</p>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold {{ $detail->status === 1 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700' }}">
+                                        {{ $detail->status === 1 ? 'Active' : 'Inactive' }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-600">
+                                    {{ $detail->created_at->format('M d, Y') }}
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex gap-2">
+                                        <a href="{{ route('admin.service-details.edit', $detail->id) }}" class="inline-flex items-center rounded-lg border border-sky-200 px-3 py-1.5 text-xs font-semibold text-sky-600 transition hover:bg-sky-50">
+                                            Edit
+                                        </a>
+                                        <form method="POST" action="{{ route('admin.service-details.destroy', $detail->id) }}" style="display: inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="inline-flex items-center rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-600 transition hover:bg-rose-50" onclick="return confirm('Are you sure you want to delete this detail?');">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="px-6 py-12 text-center">
+                                    <div class="flex flex-col items-center justify-center">
+                                        <svg class="mb-4 h-12 w-12 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        </svg>
+                                        <p class="text-sm font-semibold text-slate-600">No service details yet</p>
+                                        <p class="mt-1 text-xs text-slate-500">Create your first service detail to get started.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
-
-            <div>
-                <label for="page_intro" class="mb-2 block text-sm font-semibold text-slate-800">Top Intro Text</label>
-                <textarea id="page_intro" name="page_intro" rows="4" class="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20">{{ old('page_intro', $service->page_intro ?: $service->description) }}</textarea>
-                @error('page_intro')
-                    <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="detail_heading" class="mb-2 block text-sm font-semibold text-slate-800">Content Heading</label>
-                <input id="detail_heading" name="detail_heading" type="text" value="{{ old('detail_heading', $service->detail_heading ?: $service->service_name) }}" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20">
-                @error('detail_heading')
-                    <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="detail_content" class="mb-2 block text-sm font-semibold text-slate-800">Details Content</label>
-                <textarea id="detail_content" name="detail_content" rows="12" class="w-full rounded-[1.5rem] border border-slate-200 bg-slate-50 px-5 py-4 text-sm leading-7 text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20">{{ old('detail_content', $service->detail_content) }}</textarea>
-                <p class="mt-2 text-xs text-slate-400">Paste the full service details content here. Line breaks will be preserved on the frontend page.</p>
-                @error('detail_content')
-                    <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="detail_image" class="mb-2 block text-sm font-semibold text-slate-800">Upload Image</label>
-                <input id="detail_image" name="detail_image" type="file" accept="image/*" onchange="previewServiceDetailImage(event)" class="block w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 file:mr-4 file:rounded-full file:border-0 file:bg-sky-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-sky-700">
-                @error('detail_image')
-                    <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                @enderror
-
-                <div id="detail-image-preview-wrapper" class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-3 {{ $service->detail_image ? '' : 'hidden' }}">
-                    <img
-                        id="detail-image-preview"
-                        src="{{ $service->detail_image ? asset('storage/' . $service->detail_image) : '' }}"
-                        alt="{{ $service->service_name }}"
-                        class="max-h-56 w-auto rounded-xl object-cover"
-                    >
+        @else
+            <div class="px-6 py-12 text-center">
+                <div class="flex flex-col items-center justify-center">
+                    <svg class="mb-4 h-16 w-16 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <p class="mt-4 text-lg font-semibold text-slate-900">No Service Details Found</p>
+                    <p class="mt-2 text-sm text-slate-600">There are currently no service details for {{ $service->service_name }}.</p>
+                    <a href="{{ route('admin.services.details.create', $service->id) }}" class="mt-6 inline-flex items-center rounded-lg bg-sky-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-700">
+                        Create First Detail
+                    </a>
                 </div>
             </div>
-
-            <div class="flex flex-wrap gap-3">
-                <button type="submit" class="inline-flex items-center rounded-full bg-sky-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-sky-700">
-                    Save Service Details
-                </button>
-                <a href="{{ url('/services/' . $service->id) }}" target="_blank" class="inline-flex items-center rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-100">
-                    Preview Frontend Page
-                </a>
-            </div>
-        </div>
-    </form>
+        @endif
+    </div>
 </div>
 
 @endsection
-
-@push('script')
-<script>
-    function previewServiceDetailImage(event) {
-        const file = event.target.files && event.target.files[0];
-        const preview = document.getElementById('detail-image-preview');
-        const wrapper = document.getElementById('detail-image-preview-wrapper');
-
-        if (!file || !preview || !wrapper) {
-            return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = function (e) {
-            preview.src = e.target.result;
-            preview.classList.remove('hidden');
-            wrapper.classList.remove('hidden');
-        };
-        reader.readAsDataURL(file);
-    }
-</script>
-@endpush

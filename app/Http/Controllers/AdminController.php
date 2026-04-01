@@ -140,6 +140,17 @@ class AdminController extends Controller
         return view("Backend.Pages.Services.service-details", $data);
     }
 
+    public function service_details_index($service_id)
+    {
+        $service = Service::findOrFail($service_id);
+        $details = ServiceDetail::where('service_id', $service_id)->latest()->get();
+        
+        return view("Backend.Pages.Services.service-details", [
+            'service' => $service,
+            'details' => $details
+        ]);
+    }
+
     public function service_details_update(Request $request, Service $service)
     {
         $request->validate([
@@ -280,6 +291,7 @@ public function aboutUpdate(Request $request)
 
         return view('Backend.Pages.Testimonial.index', compact('testimonials'));
     }
+    
     public function reviewsStore(Request $request)
     {
         $request->validate([
@@ -342,7 +354,7 @@ public function aboutUpdate(Request $request)
         return back()->with('success', 'Testimonial updated successfully');
     }
 
-   public function testimonialsDelete(Testimonial $testimonial)
+    public function testimonialsDelete(Testimonial $testimonial)
     {
         // Delete the previous image if exists
         if ($testimonial->avatar && file_exists(public_path('uploads/testimonials/' . $testimonial->avatar))) {
@@ -417,6 +429,107 @@ public function reasons_create()
         'success' => true
     ]);
 }
+
+ public function services_details($service_id)
+    {
+        $service_details = ServiceDetail::find($service_id);
+        return view('Backend.Pages.Services.service-details', compact('service_details'));    
+    }
+    public function service_details_create($service_id)
+    {
+        $service = Service::findOrFail($service_id);
+        return view('Backend.Pages.Services.service-details-create', compact('service'));    
+    }
+
+    public function serviceDetailStore(Request $request)
+    {
+        $request->validate([
+            'service_id' => 'required|exists:services,id',
+            'page_title' => 'required|string|max:255',
+            'top_intro_text' => 'required|string',
+            'content_heading' => 'required|string|max:255',
+            'details_content' => 'required|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
+            'status' => 'required|in:0,1',
+        ]);
+
+        $detail = new ServiceDetail();
+        $detail->service_id = $request->service_id;
+        $detail->page_title = $request->page_title;
+        $detail->top_intro_text = $request->top_intro_text;
+        $detail->content_heading = $request->content_heading;
+        $detail->details_content = $request->details_content;
+        $detail->status = $request->status;
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $detail->image = $file->storeAs('uploads/service-details', $filename, 'public');
+        }
+
+        $detail->save();
+
+        return redirect()->route('admin.services.details', $request->service_id)
+                        ->with('success', 'Service detail created successfully.');
+    }
+
+    public function serviceDetailEdit($detail_id)
+    {
+        $detail = ServiceDetail::findOrFail($detail_id);
+        $service = $detail->service;
+        
+        return view('Backend.Pages.Services.service-details-create', compact('service', 'detail'));
+    }
+
+    public function serviceDetailUpdate(Request $request, $detail_id)
+    {
+        $detail = ServiceDetail::findOrFail($detail_id);
+        
+        $request->validate([
+            'page_title' => 'required|string|max:255',
+            'top_intro_text' => 'required|string',
+            'content_heading' => 'required|string|max:255',
+            'details_content' => 'required|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
+            'status' => 'required|in:0,1',
+        ]);
+
+        $detail->page_title = $request->page_title;
+        $detail->top_intro_text = $request->top_intro_text;
+        $detail->content_heading = $request->content_heading;
+        $detail->details_content = $request->details_content;
+        $detail->status = $request->status;
+
+        if ($request->hasFile('image')) {
+            if ($detail->image && \Storage::disk('public')->exists($detail->image)) {
+                \Storage::disk('public')->delete($detail->image);
+            }
+            
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $detail->image = $file->storeAs('uploads/service-details', $filename, 'public');
+        }
+
+        $detail->save();
+
+        return redirect()->route('admin.services.details', $detail->service_id)
+                        ->with('success', 'Service detail updated successfully.');
+    }
+
+    public function serviceDetailDestroy($detail_id)
+    {
+        $detail = ServiceDetail::findOrFail($detail_id);
+        $service_id = $detail->service_id;
+        
+        if ($detail->image && \Storage::disk('public')->exists($detail->image)) {
+            \Storage::disk('public')->delete($detail->image);
+        }
+        
+        $detail->delete();
+
+        return redirect()->route('admin.services.details', $service_id)
+                        ->with('success', 'Service detail deleted successfully.');
+    }
 
 
 }

@@ -20,11 +20,11 @@
         <div class="relative mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8 lg:pb-24">
             <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
                 <div class="text-white">
-                    <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-sky-100">
+                    <span class="inline-flex items-center rounded-full border border-white/15 bg-sky-500/20 px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-white">
                         Contact Us
                     </span>
                     <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-                        Let&apos;s talk about the right <span class="text-accent-gradient">accounting solution</span> for your business
+                        Let&apos;s talk about the right <span class="text-black">accounting solution</span> for your business
                     </h1>
                     <p class="mt-6 max-w-2xl text-lg leading-8 text-sky-50/90">
                         Reach out for accounting, bookkeeping, tax, or business advisory support. We make it easy to ask questions, explain your needs, and get practical guidance quickly.
@@ -103,7 +103,7 @@
             <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.08fr_0.92fr]">
                 <div class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/70 md:p-10">
                     <div class="max-w-2xl">
-                        <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(16,185,129,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
+                        <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">
                             Send A Message
                         </span>
                         <h2 class="mt-5 text-3xl font-extrabold text-slate-950 md:text-4xl">Request a consultation</h2>
@@ -261,16 +261,7 @@
                     <h3 class="text-2xl font-extrabold text-slate-950">Find us on the map</h3>
                     <p class="mt-2 text-sm leading-7 text-slate-600">Visit our Wiley Park office or contact us online for support anywhere in Australia.</p>
                 </div>
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3313.5782953526696!2d151.04721531521083!3d-33.91738498064389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12b9c5f8e9e5c7%3A0x505726c5f8e9e5c7!2sWiley%20Park%20NSW%202195%2C%20Australia!5e0!3m2!1sen!2sus!4v1623456789012!5m2!1sen!2sus"
-                    width="100%"
-                    height="460"
-                    style="border:0;"
-                    allowfullscreen=""
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    class="grayscale-[0.2]">
-                </iframe>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d299616.6894312598!2d150.91089021327255!3d-33.932718846934634!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m11!3e0!4m3!3m2!1d23.8201018!2d90.3671948!4m5!1s0x6b12bbe66eeecbf1%3A0x1f9fbb2ef66cbe8c!2s18%20Hillcrest%20St%2C%20Wiley%20Park%20NSW%202195%2C%20Australia!3m2!1d-33.9258312!2d151.06561729999999!5e0!3m2!1sen!2sbd!4v1775043750683!5m2!1sen!2sbd" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
     </section>
