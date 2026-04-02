@@ -161,45 +161,31 @@
         <p class="text-gray-600 max-w-4xl mx-auto mb-12 leading-relaxed">We handle your financial, accounting, and taxation needs so you can focus on growing your core business. Trust our local team of accounting experts to guide and support your business operations through the preparation and filing of company tax declarations, maintaining the company accounts, and provision of treasury services.</p>
         
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
-                    <img src="{{ asset('Frontend/icons/services/taxes.png') }}" alt="Tax Services Icon" class="w-10 h-10 object-contain">
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Tax Services</h3>
-                <p class="text-gray-600 leading-relaxed text-center">Ascension Accounting: Your Trusted Partner for Tax Services in Australia Ascension Accounting is proud to offer comprehensive tax services tailored to meet the needs of individuals and businesses across Australia. Our team of experienced tax professionals is dedicated to providing accurate, compliant, and strategic</p>
-            </div>
+            
+           @foreach($services->where('status', 'enable') as $service)
+<div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
+    
+    <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
 
-            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
-                    <img src="{{ asset('Frontend/icons/services/analysis.png') }}" alt="Accounting Services Icon" class="w-10 h-10 object-contain">
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Accounting Services</h3>
-                <p class="text-gray-600 leading-relaxed text-center">Ascension Accounting: Your Comprehensive Accounting Services Partner Ascension Accounting is dedicated to providing a full range of accounting services tailored to meet the unique needs of businesses and individuals. Our expertise and commitment to excellence ensure that you receive the highest quality financial</p>
-            </div>
+    @if($service->logo)
+        <img src="{{ asset('storage/' . $service->logo) }}" alt="{{ $service->service_name }} logo" class="w-10 h-10 object-contain">
+    @else
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">No Logo</span>
+    @endif
+    
+    </div>
 
-            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
-                    <img src="{{ asset('Frontend/icons/services/bookkeeping.png') }}" alt="Bookkeeping Services Icon" class="w-10 h-10 object-contain">
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Bookkeeping Services</h3>
-                <p class="text-gray-600 leading-relaxed text-center">Ascension Accounting Provides Comprehensive Bookkeeping Services At Ascension Accounting, we understand that managing your finances can be a daunting task. Our comprehensive bookkeeping services are designed to help businesses and individuals stay on top of their financial records with ease and precision.</p>
-            </div>
+    <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">
+        {{ $service->service_name  }}
+    </h3>
 
-            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
-                    <img src="{{ asset('Frontend/icons/services/communication.png') }}" alt="Consulting Services Icon" class="w-10 h-10 object-contain">
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Consulting Services</h3>
-                <p class="text-gray-600 leading-relaxed text-center">Ascension Accounting offers a comprehensive range of services to all our clients. We are an accounting firm based in Sydney, Australia serving clients in Australia. Consulting Services We can help your business identify areas negatively affecting profitability and growth and develop solutions that</p>
-            </div>
+    <p class="text-gray-600 leading-relaxed text-center">
+        {{ $service->description }}
+    </p>
 
-            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center md:col-span-2 xl:col-span-1">
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
-                    <img src="{{ asset('Frontend/icons/services/company.png') }}" alt="Company Registration Icon" class="w-10 h-10 object-contain">
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">Company Registration</h3>
-                <p class="text-gray-600 leading-relaxed text-center">Ascension Accounting: Your Partner in Business Success At Ascension Accounting, we are committed to supporting your business journey from inception to growth. We are excited to offer company registration services to our accounting clients, providing a comprehensive, seamless experience. Why Choose Ascension Accounting for</p>
-            </div>
+</div>
+@endforeach
+           
         </div>
     </div>
 </section>

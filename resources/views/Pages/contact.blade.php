@@ -24,7 +24,7 @@
                         Contact Us
                     </span>
                     <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
-                        Let&apos;s talk about the right <span class="text-black">accounting solution</span> for your business
+                        Let&apos;s talk about the right <span class="text-sky-200">accounting solution</span> for your business
                     </h1>
                     <p class="mt-6 max-w-2xl text-lg leading-8 text-sky-50/90">
                         Reach out for accounting, bookkeeping, tax, or business advisory support. We make it easy to ask questions, explain your needs, and get practical guidance quickly.

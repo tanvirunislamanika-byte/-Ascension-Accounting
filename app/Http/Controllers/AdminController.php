@@ -450,7 +450,7 @@ public function reasons_create()
             'content_heading' => 'required|string|max:255',
             'details_content' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
-            'status' => 'required|in:0,1',
+            'status' => 'required|in:enable,disable',
         ]);
 
         $detail = new ServiceDetail();
@@ -491,7 +491,7 @@ public function reasons_create()
             'content_heading' => 'required|string|max:255',
             'details_content' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
-            'status' => 'required|in:0,1',
+            'status' => 'required|in:enable,disable',
         ]);
 
         $detail->page_title = $request->page_title;

@@ -145,8 +145,8 @@
                     id="status" 
                     name="status" 
                     class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20">
-                    <option value="1" {{ old('status', isset($detail) ? $detail->status : 1) == 1 ? 'selected' : '' }}>Active</option>
-                    <option value="0" {{ old('status', isset($detail) ? $detail->status : 1) == 0 ? 'selected' : '' }}>Inactive</option>
+                    <option value="enable" {{ old('status', isset($detail) ? $detail->status : 'enable') == 'enable' ? 'selected' : '' }}>Enable</option>
+                    <option value="disable" {{ old('status', isset($detail) ? $detail->status : 'enable') == 'disable' ? 'selected' : '' }}>Disable</option>
                 </select>
                 @error('status')
                     <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>

@@ -15,14 +15,14 @@
             <div class="text-sm mb-4 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
                 <a href="#" class="text-sky-100 hover:text-white transition">Home</a>
                 <i class="fas fa-chevron-right text-xs mx-2 text-sky-200"></i>
-                <span class="text-white font-medium">Business Activity Statement</span>
+                <span class="text-white font-medium">{{ optional($serviceDetail)->page_title ?: 'Bookkeeping Services' }}</span>
             </div>
             <!-- Title -->
             <h1 class="text-4xl md:text-6xl font-extrabold text-white uppercase tracking-wide drop-shadow-lg">
-                Business Activity Statement
+                {{ optional($serviceDetail)->page_title ?: 'Bookkeeping Services' }}
             </h1>
             <p class="text-sky-50 mt-4 text-xl max-w-2xl font-light">
-                Accurate reporting for GST, PAYG, and tax obligations.
+                {{ optional($serviceDetail)->top_intro_text ?: 'Accurate reporting for GST, PAYG, and tax obligations.' }}
             </p>
         </div>
     </section>
@@ -39,21 +39,24 @@
                         <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mr-4">
                             <i class="fas fa-file-invoice-dollar text-2xl text-[#0C4A6E]"></i>
                         </div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-[#0C4A6E]">Business Activity Statement (BAS)</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-[#0C4A6E]">{{ optional($serviceDetail)->content_heading ?: 'Bookkeeping Services' }}</h2>
                     </div>
-                    <p class="text-gray-700 text-lg leading-relaxed mb-4">
-                        Ascension Accounting offers a comprehensive range of services to all our clients. We are an accounting firm based in Sydney, Australia serving clients in Australia.
-                    </p>
-                    <p class="text-gray-600 text-base leading-relaxed">
-                        When you report monthly, quarterly, or yearly, ensure that your records are true and accurate. You should submit BAS on time to avoid late fees and penalties and to ensure that you’re claiming all the GST credits you’re entitled to.
-                    </p>
+                    {!! optional($serviceDetail)->details_content ?: 'Ascension Accounting offers a comprehensive range of services to all our clients. We are an accounting firm based in Sydney, Australia serving clients in Australia.</p><p class="text-gray-600 text-base leading-relaxed">When you report monthly, quarterly, or yearly, ensure that your records are true and accurate. You should submit BAS on time to avoid late fees and penalties and to ensure that you’re claiming all the GST credits you’re entitled to.</p>' !!}
+                    <p class="text-gray-700 text-lg leading-relaxed">
+                    
                 </div>
             </div>
 
             <!-- What is BAS & Lodging Methods Grid -->
-            <div class="mb-16">
-                <h3 class="text-2xl font-bold text-[#0C4A6E] mb-8 text-center">Understanding Your Obligations</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+           @if($serviceDetail && $serviceDetail->details_content)
+                <div class="dynamic-content">
+                    {!! $serviceDetail->details_content !!}
+                </div>
+            @else
+                <!-- Fallback static content if no dynamic content exists -->
+                <!-- Grid Layout for Detailed Content -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
                     
                     <!-- Card 1: What is BAS -->
                     <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 border-t-4 border-sky-500">

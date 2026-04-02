@@ -72,11 +72,10 @@ Route::post('contact', [HomePageController::class, 'contact_store'])->name('cont
 Route::get('tax', [HomePageController::class, 'tax'])->name('service.tax');
 Route::get('bookkeeping', [HomePageController::class, 'bookkeeping'])->name('service.bookkeeping');
 Route::get('accounting', [HomePageController::class, 'accounting'])->name('service.accounting');
-
-
-
-
-
+Route::get('tax-service/{id}', [HomePageController::class, 'tax'])->name('tax.service');
+Route::get('bookkeeping-service/{id}', [HomePageController::class, 'bookkeeping'])->name('bookkeeping.service');
+Route::get('accounting-service/{id}', [HomePageController::class, 'accounting'])->name('accounting.service');
+Route::get('service-detail/{id}', [HomePageController::class, 'tax'])->name('service.details');
 
 
 

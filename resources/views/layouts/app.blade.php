@@ -897,54 +897,40 @@
                 <div class="hidden lg:flex items-center">
                     <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">Home</a>
 
-                    <div class="nav-item">
-                        <a href="#" class="nav-link nav-link-dropdown {{ request()->routeIs('services', 'service.tax') ? 'nav-link-active' : '' }}">
-                            Tax
-                            <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </a>
-                        <div class="nav-dropdown">
-                            <a href="{{ route('service.tax') }}" class="dropdown-link {{ request()->routeIs('service.tax') ? 'dropdown-link-active' : '' }}">Individual TAX Return (ITR)</a>
-                            <a href="#" class="dropdown-link">Company TAX Return (CTR)</a>
-                            <a href="#" class="dropdown-link">Partnership TAX Return (PTR)</a>
-                            <a href="#" class="dropdown-link">Trust TAX Return (TTR)</a>
+                    @php
+                        $topServices = \App\Models\Service::where('status', 'enable')->get();
+                    @endphp
+                    @foreach($topServices as $topService)
+                        @php
+                            $serviceKey = strtolower(trim($topService->service_name));
+                            if ($serviceKey === 'tax') {
+                                $serviceRoute = 'tax.service';
+                            } elseif ($serviceKey === 'bookkeeping') {
+                                $serviceRoute = 'bookkeeping.service';
+                            } elseif ($serviceKey === 'accounting') {
+                                $serviceRoute = 'accounting.service';
+                            } else {
+                                $serviceRoute = 'service.details';
+                            }
+                        @endphp
+                        <div class="nav-item">
+                            <a href="#" class="nav-link nav-link-dropdown {{ in_array(request()->route()->getName(), ['tax.service','bookkeeping.service','accounting.service','service.details']) && request()->route('id') ? 'nav-link-active' : '' }}">
+                                {{ $topService->service_name }}
+                                <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </a>
+                            <div class="nav-dropdown">
+                                @php
+                                    $serviceDetails = \App\Models\ServiceDetail::where('service_id', $topService->id)->where('status', 'enable')->get();
+                                @endphp
+                                @foreach($serviceDetails as $detail)
+                                    <a href="{{ route($serviceRoute, $detail->id) }}" class="dropdown-link {{ request()->routeIs($serviceRoute) && request()->route('id') == $detail->id ? 'dropdown-link-active' : '' }}">{{ $detail->page_title }}</a>
+                                @endforeach
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="nav-item">
-                        <a href="#" class="nav-link nav-link-dropdown {{ request()->routeIs('service.bookkeeping') ? 'nav-link-active' : '' }}">
-                            Bookkeeping
-                            <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </a>
-                        <div class="nav-dropdown">
-                            <a href="{{ route('service.bookkeeping') }}" class="dropdown-link {{ request()->routeIs('service.bookkeeping') ? 'dropdown-link-active' : '' }}">Business Activity Statement</a>
-                            <a href="#" class="dropdown-link">Payroll Management And Superannuation</a>
-                            <a href="#" class="dropdown-link">Bookkeeping Services</a>
-                        </div>
-                    </div>
-
-                    <div class="nav-item">
-                        <a href="#" class="nav-link nav-link-dropdown {{ request()->routeIs('service.accounting') ? 'nav-link-active' : '' }}">
-                            Accounting
-                            <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </a>
-                        <div class="nav-dropdown">
-                            <a href="{{ route('service.accounting') }}" class="dropdown-link {{ request()->routeIs('service.accounting') ? 'dropdown-link-active' : '' }}">Buying And Selling A Business</a>
-                            <a href="#" class="dropdown-link">Business Succession Planning</a>
-                            <a href="#" class="dropdown-link">Trusts And The Preparation Of Tax Returns For Trusts</a>
-                            <a href="#" class="dropdown-link">ATO Representation</a>
-                            <a href="#" class="dropdown-link">Tax Preparation And Planning</a>
-                            <a href="#" class="dropdown-link">Financial Forecasts And Projections</a>
-                            <a href="#" class="dropdown-link">Reviews And Compilations</a>
-                            <a href="#" class="dropdown-link">Consulting Services</a>
-                        </div>
-                    </div>
-
+                    @endforeach
+    
                     <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about') ? 'nav-link-active' : '' }}">About</a>
                     <a href="{{ route('contact') }}" class="nav-link {{ request()->routeIs('contact') ? 'nav-link-active' : '' }}">Contact Us</a>
                 </div>
@@ -973,38 +959,35 @@
                 </div>
             </div>
 
-            <div class="mobile-menu-group">
-                <div class="mobile-menu-heading">Tax</div>
-                <div class="mobile-menu-list">
-                    <a href="{{ route('service.tax') }}" class="{{ request()->routeIs('service.tax') ? 'active' : '' }}">Individual TAX Return (ITR)</a>
-                    <a href="#">Company TAX Return (CTR)</a>
-                    <a href="#">Partnership TAX Return (PTR)</a>
-                    <a href="#">Trust TAX Return (TTR)</a>
+            @php
+                $mobileServices = \App\Models\Service::where('status', 'enable')->get();
+            @endphp
+            @foreach($mobileServices as $mobileService)
+                @php
+                    $serviceKey = strtolower(trim($mobileService->service_name));
+                    if ($serviceKey === 'tax') {
+                        $serviceRoute = 'tax.service';
+                    } elseif ($serviceKey === 'bookkeeping') {
+                        $serviceRoute = 'bookkeeping.service';
+                    } elseif ($serviceKey === 'accounting') {
+                        $serviceRoute = 'accounting.service';
+                    } else {
+                        $serviceRoute = 'service.details';
+                    }
+                    $activeGroup = in_array(request()->route()->getName(), ['tax.service','bookkeeping.service','accounting.service','service.details']) && request()->route('id');
+                @endphp
+                <div class="mobile-menu-group">
+                    <div class="mobile-menu-heading">{{ $mobileService->service_name }}</div>
+                    <div class="mobile-menu-list">
+                        @php
+                            $mobileDetails = \App\Models\ServiceDetail::where('service_id', $mobileService->id)->where('status', 'enable')->get();
+                        @endphp
+                        @foreach($mobileDetails as $detail)
+                            <a href="{{ route($serviceRoute, $detail->id) }}" class="{{ request()->routeIs($serviceRoute) && request()->route('id') == $detail->id ? 'active' : '' }}">{{ $detail->page_title }}</a>
+                        @endforeach
+                    </div>
                 </div>
-            </div>
-
-            <div class="mobile-menu-group">
-                <div class="mobile-menu-heading">Bookkeeping</div>
-                <div class="mobile-menu-list">
-                    <a href="{{ route('service.bookkeeping') }}" class="{{ request()->routeIs('service.bookkeeping') ? 'active' : '' }}">Business Activity Statement</a>
-                    <a href="#">Payroll Management And Superannuation</a>
-                    <a href="#">Bookkeeping Services</a>
-                </div>
-            </div>
-
-            <div class="mobile-menu-group">
-                <div class="mobile-menu-heading">Accounting</div>
-                <div class="mobile-menu-list">
-                    <a href="{{ route('service.accounting') }}" class="{{ request()->routeIs('service.accounting') ? 'active' : '' }}">Buying And Selling A Business</a>
-                    <a href="#">Business Succession Planning</a>
-                    <a href="#">Trusts And The Preparation Of Tax Returns For Trusts</a>
-                    <a href="#">ATO Representation</a>
-                    <a href="#">Tax Preparation And Planning</a>
-                    <a href="#">Financial Forecasts And Projections</a>
-                    <a href="#">Reviews And Compilations</a>
-                    <a href="#">Consulting Services</a>
-                </div>
-            </div>
+            @endforeach
 
             <div class="mobile-menu-group">
                 <div class="mobile-menu-list">

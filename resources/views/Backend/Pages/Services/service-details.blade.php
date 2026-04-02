@@ -72,8 +72,8 @@
                                     </div>
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold {{ $detail->status === 1 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700' }}">
-                                        {{ $detail->status === 1 ? 'Active' : 'Inactive' }}
+                                    <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold {{ $detail->status === 'enable' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700' }}">
+                                        {{ $detail->status === 'enable' ? 'Active' : 'Inactive' }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-sm text-slate-600">

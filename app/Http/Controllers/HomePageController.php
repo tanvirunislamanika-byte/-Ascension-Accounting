@@ -8,6 +8,7 @@ use App\Models\Configer;
 use App\Models\ConsultancyRequest;
 use App\Models\Client;
 use App\Models\Service;
+use App\Models\ServiceDetail;
 use App\Models\Testimonial;
 use App\Models\About;
 use App\Models\Reason;
@@ -120,21 +121,27 @@ class HomePageController extends Controller
     return redirect()->back()->with('success', 'Your contact request has been submitted successfully!');
 }
 
-    public function tax(){
+    public function tax($id){
         $data = [];
         $data['configer'] = Configer::latest()->first();
+        $data['serviceDetail'] = ServiceDetail::findOrFail($id);
+        $data['service'] = $data['serviceDetail']->service;
         return view("Pages.Tax.index", $data);
     }
-    public function bookkeeping(){
+    public function bookkeeping($id){
         $data = [];
         $data['configer'] = Configer::latest()->first();
+        $data['serviceDetail'] = ServiceDetail::findOrFail($id);
+        $data['service'] = $data['serviceDetail']->service;
         return view("Pages.Bookkeeping.index", $data);
     }
-
-
-    public function accounting(){
+    public function accounting($id){
         $data = [];
         $data['configer'] = Configer::latest()->first();
+        $data['serviceDetail'] = ServiceDetail::findOrFail($id);
+        $data['service'] = $data['serviceDetail']->service;
         return view("Pages.Accounting.index", $data);
     }
+
+
 }
