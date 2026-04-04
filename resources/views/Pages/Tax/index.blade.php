@@ -4,29 +4,35 @@
 
  
      <!-- Hero Section with NEW Image -->
-    <section class="relative h-80 w-full overflow-hidden">
-        <!-- New Image: Person reviewing documents/tax papers -->
-        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop=w=1920&q=80" 
-             alt="Reviewing Tax Documents" 
-             class="absolute inset-0 w-full h-full object-cover">
-        <div class="absolute inset-0 bg-[#0C4A6E]/70"></div>
+    <section class="relative h-[300px] md:h-[450px] w-full overflow-hidden">
+    
+    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=80" 
+         class="absolute inset-0 w-full h-full object-cover">
 
-        <div class="relative z-10 h-full flex flex-col justify-center items-center text-center px-4">
-            <!-- Breadcrumb -->
-            <div class="text-sm mb-4 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
-                <a href="{{ route('home') }}" class="text-sky-200 hover:text-white transition">Home</a>
-                <i class="fas fa-chevron-right text-xs mx-2 text-sky-300"></i>
-                <span class="text-white font-medium">{{ optional($serviceDetail)->page_title ?: 'Tax Services' }}</span>
-            </div>
-            <!-- Title -->
-            <h1 class="text-4xl md:text-6xl font-extrabold text-white uppercase tracking-wide drop-shadow-lg">
+    <div class="absolute inset-0 bg-[#0C4A6E]/70"></div>
+
+    <div class="relative z-10 h-full flex flex-col justify-center items-center text-center px-4">
+        
+        <!-- Breadcrumb -->
+        <div class="text-sm mb-4 bg-white/10 px-4 py-2 rounded-full backdrop-blur-sm">
+            <a href="{{ route('home') }}" class="text-sky-200 hover:text-white">Home</a>
+            <i class="fas fa-chevron-right text-xs mx-2 text-sky-300"></i>
+            <span class="text-white">
                 {{ optional($serviceDetail)->page_title ?: 'Tax Services' }}
-            </h1>
-            <p class="text-sky-100 mt-4 text-lg max-w-2xl">
-                {{ optional($serviceDetail)->top_intro_text ?: 'Ascension Accounting offers a comprehensive range of tax services to all our clients.' }}
-            </p>
+            </span>
         </div>
-    </section>
+
+        <!-- Title -->
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white">
+            {{ optional($serviceDetail)->page_title ?: 'Tax Services' }}
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-sky-100 mt-4 text-lg max-w-2xl">
+            {{ optional($serviceDetail)->top_intro_text ?: 'Tax Services Description' }}
+        </p>
+    </div>
+</section>
 
 
     
@@ -35,7 +41,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
             <!-- Intro Highlight Box -->
-            <div class="bg-white p-10 rounded-3xl shadow-xl mb-16 border-l-4 border-sky-500 relative overflow-hidden">
+            <div class="bg-white p-10 rounded-2xl shadow-xl mb-16 border-l-4 border-sky-500 relative overflow-hidden">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-sky-50 rounded-full -mr-16 -mt-16 z-0"></div>
                 <div class="relative z-10">
                     <div class="flex items-center mb-4">
@@ -44,18 +50,24 @@
                         </div>
                         <h2 class="text-2xl md:text-3xl font-bold text-[#0C4A6E]">{{ optional($serviceDetail)->content_heading ?: 'Tax Services' }}</h2>
                     </div>
-                    <div class="text-gray-700 text-lg leading-relaxed">
-                        {!! optional($serviceDetail)->details_content ?: 'We offer personalized and transparent tax return assistance, with a focus on delivering a high standard of advice to self-employed and professional individuals. You probably spent your entire year paying taxes from your salary so you deserve a relaxed and educational half-hour with us to maximize your deductions and get the best outcome on your return.' !!}
-                    </div>
+                    @php
+                        $points = explode("\n", optional($serviceDetail)->details_content);
+                    @endphp
+
+                    <ul class="space-y-3 text-gray-700 text-lg">
+                        @foreach($points as $point)
+                            @if(trim($point))
+                                <li class="flex items-start gap-2">
+                                    <span class="text-sky-500 mt-1">✔</span>
+                                    <span>{{ $point }}</span>
+                                </li>
+                            @endif
+                        @endforeach
+                    </ul>
                 </div>
             </div>
 
-            <!-- Dynamic Content Section -->
-            @if($serviceDetail && $serviceDetail->details_content)
-                <div class="dynamic-content">
-                    {!! $serviceDetail->details_content !!}
-                </div>
-            @else
+
                 <!-- Fallback static content if no dynamic content exists -->
                 <!-- Grid Layout for Detailed Content -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
@@ -139,7 +151,7 @@
                         </a>
                     </div>
                 </div>
-            @endif
+          
 
         </div>
     </section>
