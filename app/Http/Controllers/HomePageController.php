@@ -41,6 +41,13 @@ class HomePageController extends Controller
         
         return view("Pages.about", $data);
     }
+
+    public function consultation_Services(){
+        
+       //$data['consulting'] = About::first(); 
+        
+        return view("Pages.consultation_services.index");
+    }
     public function services(){
         $data = [];
         $data['configer'] = Configer::latest()->first();

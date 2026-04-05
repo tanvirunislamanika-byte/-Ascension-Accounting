@@ -12,6 +12,7 @@ use App\Models\Contact;
 use App\Models\Reason;
 use App\Models\Testimonial;
 use App\Models\ServiceDetail;
+use App\Models\ConsultingServices;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
@@ -531,7 +532,108 @@ public function reasons_create()
                         ->with('success', 'Service detail deleted successfully.');
     }
 
+    public function consultationServices()
+    {
+        $consultationServices = ConsultingServices::latest()->get();
+        return view('Backend.Pages.Consultation_services.index', compact('consultationServices'));
+    }
+
+    public function consultationServicesCreate()
+    {
+        return view('Backend.Pages.Consultation_services.create');
+    }
+
+    public function consultationServicesEdit($id)
+    {
+        $service = ConsultingServices::findOrFail($id);
+        return view('Backend.Pages.Consultation_services.edit', compact('service'));
+    }
+
+    public function consultationServiceUpdate(Request $request, $id)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'status' => 'required|in:enable,disable',
+            'image' => 'nullable|image',
+        ]);
+
+        $service = ConsultingServices::findOrFail($id);
+        $service->title = $request->title;
+        $service->description = $request->description;
+        $service->status = $request->status;
+
+        if ($request->hasFile('image')) {
+            if ($service->image && \Storage::disk('public')->exists($service->image)) {
+                \Storage::disk('public')->delete($service->image);
+            }
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $service->image = $file->storeAs('uploads/consultation-services', $filename, 'public');
+        }
+
+        $service->save();
+
+        return redirect()->route('admin.consultation.services')
+            ->with('success', 'Consultation service updated successfully.');
+    }
+
+    public function consultationServicesDestroy($id)
+    {
+        $service = ConsultingServices::findOrFail($id);
+
+        if ($service->image && \Storage::disk('public')->exists($service->image)) {
+            \Storage::disk('public')->delete($service->image);
+        }
+
+        $service->delete();
+
+        return redirect()->route('admin.consultation.services')
+            ->with('success', 'Consultation service deleted successfully.');
+    }
+
+    public function consultationServicesStatusUpdate(Request $request, $id)
+    {
+        $request->validate([
+            'status' => 'required|in:enable,disable',
+        ]);
+
+        $service = ConsultingServices::findOrFail($id);
+        $service->status = $request->status;
+        $service->save();
+
+        return redirect()->route('admin.consultation.services')
+            ->with('success', 'Consultation service status updated successfully.');
+    }
+
+    public function consultationServicesStore(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:4096',
+            'status' => 'required|in:enable,disable',
+        ]);
+
+        $consultingService = new ConsultingServices();
+        $consultingService->title = $request->title;
+        $consultingService->description = $request->description;
+        $consultingService->status = $request->status;
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $consultingService->image = $file->storeAs('uploads/consultation-services', $filename, 'public');
+        }
+
+        $consultingService->save();
+
+        return redirect()->route('admin.consultation.services')
+                        ->with('success', 'Consultation service created successfully.');
+    }
+
+    
+
+
 
 }
-
-

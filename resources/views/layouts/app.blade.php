@@ -895,6 +895,15 @@
 
                 <!-- Nav Links -->
                 <div class="hidden lg:flex items-center">
+                    @php
+                        $currentRouteName = request()->route()?->getName();
+                        $currentDetailId = request()->route('id');
+                        $currentDetailServiceId = null;
+
+                        if ($currentDetailId) {
+                            $currentDetailServiceId = \App\Models\ServiceDetail::where('id', $currentDetailId)->value('service_id');
+                        }
+                    @endphp
                     <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">Home</a>
 
                     @php
@@ -912,9 +921,10 @@
                             } else {
                                 $serviceRoute = 'service.details';
                             }
+                            $isServiceActive = in_array($currentRouteName, ['tax.service','bookkeeping.service','accounting.service','service.details']) && $currentDetailServiceId == $topService->id;
                         @endphp
                         <div class="nav-item">
-                            <a href="#" class="nav-link nav-link-dropdown {{ in_array(request()->route()->getName(), ['tax.service','bookkeeping.service','accounting.service','service.details']) && request()->route('id') ? 'nav-link-active' : '' }}">
+                            <a href="#" class="nav-link nav-link-dropdown {{ $isServiceActive ? 'nav-link-active' : '' }}">
                                 {{ $topService->service_name }}
                                 <svg class="dropdown-caret" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -930,7 +940,8 @@
                             </div>
                         </div>
                     @endforeach
-    
+                    
+                    <a href="{{ route('consultation.services') }}" class="nav-link {{ request()->routeIs('consultation.services') ? 'nav-link-active' : '' }}">Consulting Services</a>
                     <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about') ? 'nav-link-active' : '' }}">About</a>
                     <a href="{{ route('contact') }}" class="nav-link {{ request()->routeIs('contact') ? 'nav-link-active' : '' }}">Contact Us</a>
                 </div>

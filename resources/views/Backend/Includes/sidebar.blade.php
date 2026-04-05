@@ -60,6 +60,12 @@
                 <span>Reviews</span>
               </li>
             </a>
+             <a href="{{ route('admin.consultation.services') }}">
+              <li class="sidebar-nav-item {{ request()->routeIs('admin.consultation.services') ? 'active' : '' }}">
+                <i class="fa-regular fa-comments"></i>
+                <span>Consultation Services</span>
+              </li>
+            </a>
             <a href="{{ route('admin.reasons.index') }}">
               <li class="sidebar-nav-item {{ request()->routeIs('admin.reasons.index') ? 'active' : '' }}">
                   <i class="fa-solid fa-list-check"></i>

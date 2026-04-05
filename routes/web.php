@@ -67,6 +67,7 @@ Route::get('services', [HomePageController::class, 'services'])->name('services'
 Route::get('clients', [HomePageController::class, 'clients'])->name('clients');
 Route::get('contact', [HomePageController::class, 'contact'])->name('contact');
 Route::post('contact', [HomePageController::class, 'contact_store'])->name('contact.store');
+Route::get('consultation-services', [HomePageController::class, 'consultation_Services'])->name('consultation.services');
 
 
 Route::get('tax', [HomePageController::class, 'tax'])->name('service.tax');
@@ -137,6 +138,13 @@ Route::prefix('admin')->name('admin.')->middleware('auth:admin')->group(function
     Route::post('/admin-configure-update/{configer}', [ConfigerController::class, 'update'])->name('configer.update');
     Route::get('/admin-about', [AdminController::class, 'about'])->name('about');
     Route::post('/admin-about-update', [AdminController::class, 'aboutUpdate'])->name('about.update');
+    Route::get('/admin-consultation-services', [AdminController::class, 'consultationServices'])->name('consultation.services');
+    Route::get('/admin-consultation-services-create', [AdminController::class, 'consultationServicesCreate'])->name('consultation.services.create');
+    Route::get('/admin-consultation-services-edit/{id}', [AdminController::class, 'consultationServicesEdit'])->name('consultation.services.edit');
+    Route::post('/admin-consultation-services-update/{id}', [AdminController::class, 'consultationServiceUpdate'])->name('consultation.services.update');
+    Route::delete('/admin-consultation-services-destroy/{id}', [AdminController::class, 'consultationServicesDestroy'])->name('consultation.services.destroy');
+    Route::put('/admin-consultation-services-status/{id}', [AdminController::class, 'consultationServicesStatusUpdate'])->name('consultation.services.status.update');
+    Route::post('/admin-consultation-services-store', [AdminController::class, 'consultationServicesStore'])->name('consultation.services.store');
     Route::get('/admin-reviews', [AdminController::class, 'reviews'])->name('reviews');
     Route::post('/admin-reviews-store', [AdminController::class, 'reviewsStore'])->name('reviewsStore');
     Route::put('/testimonials/{testimonial}', [AdminController::class, 'reviewsUpdate'])->name('testimonialsUpdate');
