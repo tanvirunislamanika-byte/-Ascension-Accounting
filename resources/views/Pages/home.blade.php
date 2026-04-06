@@ -60,18 +60,18 @@
                 <!-- CTA Buttons -->
                 <div class="reveal flex flex-wrap gap-4 justify-center lg:justify-start mb-12" data-delay="300">
                     <button type="button" class="btn-primary text-base py-3 px-8" data-open-consultancy>
-                        Get Started Free
+                       Book For Consultancy
                         <svg class="inline-block ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                         </svg>
                     </button>
-                    <button class="btn-secondary text-base py-3 px-8">
+                    <a class="btn-secondary text-base py-3 px-8" href="{{ route('contact') }}">
                         <i class="fa-solid fa-phone"></i>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                         Contact Us
-                    </button>
+                    </a>
                 </div>
 
                 <!-- Trust Section -->
@@ -163,28 +163,28 @@
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             
            @foreach($services->where('status', 'enable') as $service)
-<div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
-    
-    <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+            <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
+                
+                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
 
-    @if($service->logo)
-        <img src="{{ asset('storage/' . $service->logo) }}" alt="{{ $service->service_name }} logo" class="w-10 h-10 object-contain">
-    @else
-        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">No Logo</span>
-    @endif
-    
-    </div>
+                @if($service->logo)
+                    <img src="{{ asset('storage/' . $service->logo) }}" alt="{{ $service->service_name }} logo" class="w-10 h-10 object-contain">
+                @else
+                    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">No Logo</span>
+                @endif
+                
+                </div>
 
-    <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">
-        {{ $service->service_name  }}
-    </h3>
+                <h3 class="text-xl font-bold text-gray-900 mb-3 text-center">
+                    {{ $service->service_name  }}
+                </h3>
 
-    <p class="text-gray-600 leading-relaxed text-center">
-        {{ $service->description }}
-    </p>
+                <p class="text-gray-600 leading-relaxed text-center">
+                    {{ $service->description }}
+                </p>
 
-</div>
-@endforeach
+            </div>
+            @endforeach
            
         </div>
     </div>
@@ -319,6 +319,111 @@
     </div>
 </section>
 
+
+
+
+<!-- TESTIMONIAL SECTION -->
+<section class="py-24 bg-[var(--bg-secondary)]">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">Testimonials</span>
+            <h2 class="mt-4 text-3xl md:text-4xl font-extrabold text-slate-950">What our clients say</h2>
+            <p class="mt-3 text-sm md:text-base text-slate-600 max-w-3xl mx-auto">Real stories from businesses and individuals who trust Ascension Accounting.</p>
+        </div>
+
+        <div 
+            x-data="{
+                index: 0,
+                perPage: 3,
+                total: 0,
+                timer: null,
+                init() {
+                    const width = window.innerWidth;
+                    this.perPage = width < 768 ? 1 : (width < 1024 ? 2 : 3);
+                    this.total = this.$refs.track ? this.$refs.track.children.length : 0;
+                    this.startAuto();
+                    window.addEventListener('resize', () => {
+                        const w = window.innerWidth;
+                        this.perPage = w < 768 ? 1 : (w < 1024 ? 2 : 3);
+                        if (this.index > this.maxIndex()) this.index = this.maxIndex();
+                    });
+                },
+                maxIndex() {
+                    return Math.max(0, this.total - this.perPage);
+                },
+                startAuto() {
+                    if (this.timer) clearInterval(this.timer);
+                    this.timer = setInterval(() => this.next(), 4000);
+                },
+                stopAuto() {
+                    if (this.timer) clearInterval(this.timer);
+                    this.timer = null;
+                },
+                next() {
+                    const max = this.maxIndex();
+                    this.index = this.index >= max ? 0 : this.index + 1;
+                },
+                prev() {
+                    this.index = Math.max(this.index - 1, 0);
+                }
+            }"
+            class="relative"
+            @mouseenter="stopAuto"
+            @mouseleave="startAuto"
+        >
+            <button type="button" @click="prev" class="inline-flex items-center justify-center absolute -left-4 top-1/2 -translate-y-1/2 h-11 w-11 rounded-full border border-slate-200 bg-white text-slate-600 shadow-lg hover:text-slate-900 z-20">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" @click="next" class="inline-flex items-center justify-center absolute -right-4 top-1/2 -translate-y-1/2 h-11 w-11 rounded-full border border-slate-200 bg-white text-slate-600 shadow-lg hover:text-slate-900 z-20">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="overflow-hidden">
+                <div 
+                    x-ref="track"
+                    class="flex gap-8 transition-transform duration-500"
+                    :style="`transform: translateX(-${index * (100 / perPage)}%);`"
+                >
+                    @forelse(($testimonial ?? collect())->where('is_active', true) as $item)
+                        <div class="min-w-full md:min-w-[calc(50%-16px)] lg:min-w-[calc(33.333%-21.333px)] rounded-3xl border border-slate-200 bg-white p-7 shadow-lg shadow-slate-200/40 transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                            <div class="flex items-center gap-4">
+                                <div class="h-14 w-14 overflow-hidden rounded-full bg-slate-100">
+                                    @if($item->avatar)
+                                        <img src="{{ asset('storage/' . $item->avatar) }}" alt="{{ $item->name }}" class="h-full w-full object-cover">
+                                    @endif
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-900">{{ $item->name }}</h3>
+                                    <p class="text-sm text-slate-500">{{ $item->position }}</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 flex items-center gap-1 text-amber-400">
+                                @for($i = 1; $i <= 5; $i++)
+                                    <i class="fa-solid fa-star{{ $i <= (int) $item->rating ? '' : '-o' }}"></i>
+                                @endfor
+                            </div>
+
+                            <p class="mt-4 text-sm leading-7 text-slate-600">
+                                {{ $item->review }}
+                            </p>
+                        </div>
+                    @empty
+                        <div class="min-w-full rounded-3xl border border-slate-200 bg-white p-10 text-center text-slate-600">
+                            No testimonials available right now.
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+
+            <div class="mt-8 flex items-center justify-center gap-2">
+                <template x-for="i in Math.max(1, total - perPage + 1)" :key="i">
+                    <button type="button" @click="index = i - 1" class="h-2.5 w-2.5 rounded-full" :class="index === (i - 1) ? 'bg-[var(--accent)]' : 'bg-slate-300'"></button>
+                </template>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- CONTACT CTA SECTION -->
 <section class="py-24 bg-white">

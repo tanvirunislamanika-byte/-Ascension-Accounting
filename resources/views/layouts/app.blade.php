@@ -842,29 +842,49 @@
     $logo = $configer->logo ?? null;
     $stickyPhone = preg_replace('/\D+/', '', $configer->contact_num ?? '0497823363');
     $stickyPhoneHref = $stickyPhone ?: '0497823363';
+    $contactEmail = $configer->contact_email ?? '';
+    $address = $configer->address ?? '';
     $stickyFacebook = $configer->facebook ?: '#';
     $stickyTwitter = $configer->twitter ?: '#';
+    $stickyLinkedin = $configer->linkedin ?: '#';
+    $stickyIstagram = $configer->instagram ?: '#';
     $stickyYoutube = $configer->youtube ?: '#';
 @endphp
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+
+@section('app-content')
+@if(session('success'))
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        Swal.fire({
+            icon: 'success',
+            title: 'Success!',
+            text: "{{ session('success') }}",
+            confirmButtonColor: '#4f46e5'
+        });
+    });
+</script>
+@endif
   <!-- Top Bar -->
   <div class="topbar">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="topbar-inner flex flex-col gap-2 text-sm lg:flex-row lg:items-center lg:justify-between lg:gap-6">
         <div class="topbar-info text-center sm:text-left">
           <span>Opening Hour 9:00am - 5:00pm</span>
-          <a href="mailto:info@ascension-accounting.com.au" class="transition hover:text-white">info@ascension-accounting.com.au</a>
-          <a href="tel:0497823363" class="transition hover:text-white">Hot Line: 0497823363</a>
+          <a href="mailto:{{ $contactEmail }}" class="transition hover:text-white">{{ $contactEmail }}</a>
+          <a href="tel:{{ $stickyPhoneHref }}" class="transition hover:text-white">Hot Line: {{ $stickyPhone }}</a>
         </div>
 
         <div class="topbar-social justify-center sm:justify-start lg:justify-end">
           <span class="text-white/75">Follow Us On:</span>
-          <a href="#" aria-label="Facebook" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10">
+          <a href="{{ $stickyFacebook }}" aria-label="Facebook" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10">
             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.24 0-1.62.77-1.62 1.55v1.86h2.76l-.44 2.9h-2.32V22c4.78-.75 8.43-4.91 8.43-9.93z"/></svg>
           </a>
-          <a href="#" aria-label="Instagram" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10">
+          <a href="{{ $stickyIstagram }}" aria-label="Instagram" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10">
             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 6.86A5.14 5.14 0 1 1 6.86 12 5.14 5.14 0 0 1 12 6.86zm0 1.8A3.34 3.34 0 1 0 15.34 12 3.34 3.34 0 0 0 12 8.66z"/></svg>
           </a>
-          <a href="#" aria-label="LinkedIn" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10">
+          <a href="{{ $stickyLinkedin }}" aria-label="LinkedIn" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10">
             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3A2.01 2.01 0 1 0 5.3 7.02 2.01 2.01 0 0 0 5.25 3zm6.85 5.5H8.82V20h3.28v-6.03c0-1.59.3-3.13 2.28-3.13 1.95 0 1.97 1.82 1.97 3.23V20h3.29v-6.6c0-3.24-.7-5.73-4.49-5.73-1.82 0-3.04 1-3.54 1.95h-.05V8.5z"/></svg>
           </a>
         </div>
@@ -1165,9 +1185,9 @@
         <div>
           <h3 class="text-lg font-bold text-white">Contact Us</h3>
           <div class="mt-5 space-y-3 text-sm text-slate-300">
-            <p>18 Hillcrest Street Wiley Park NSW 2195, Australia.</p>
-            <p><a href="mailto:info@ascension-accounting.com.au" class="hover:text-white transition-colors">info@ascension-accounting.com.au</a></p>
-            <p><a href="tel:0497823363" class="hover:text-white transition-colors">0497823363</a></p>
+            <p> {{ $address }}</p>
+            <p><a href="mailto:info@ascension-accounting.com.au" class="hover:text-white transition-colors">{{ $contactEmail }}</a></p>
+            <p><a href="tel:0497823363" class="hover:text-white transition-colors">{{ $stickyPhoneHref }}</a></p>
           </div>
         </div>
       </div>

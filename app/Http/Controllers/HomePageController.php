@@ -11,6 +11,7 @@ use App\Models\Service;
 use App\Models\ServiceDetail;
 use App\Models\Testimonial;
 use App\Models\About;
+use App\Models\ConsultingServices;
 use App\Models\Reason;
 use App\Models\Contact;
 use Illuminate\Http\Request;
@@ -44,9 +45,8 @@ class HomePageController extends Controller
 
     public function consultation_Services(){
         
-       //$data['consulting'] = About::first(); 
-        
-        return view("Pages.consultation_services.index");
+       $data['consultationServices'] = ConsultingServices::where('status', 'enable')->get(); 
+        return view("Pages.consultation_services.index", $data);
     }
     public function services(){
         $data = [];

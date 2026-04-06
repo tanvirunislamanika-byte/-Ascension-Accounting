@@ -19,28 +19,51 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 
 	<title>AdminHub</title>
 </head>
 <body>
   <script>
-    @if(session('success'))
-        toastr.success("{{ session('success') }}");
-    @endif
+    document.addEventListener('DOMContentLoaded', function () {
+        @if(session('success'))
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: @json(session('success')),
+                confirmButtonColor: '#0B6790'
+            });
+        @endif
 
-    @if(session('error'))
-        toastr.error("{{ session('error') }}");
-    @endif
+        @if(session('error'))
+            Swal.fire({
+                icon: 'error',
+                title: 'Error!',
+                text: @json(session('error')),
+                confirmButtonColor: '#0B6790'
+            });
+        @endif
 
-    @if(session('warning'))
-        toastr.warning("{{ session('warning') }}");
-    @endif
+        @if(session('warning'))
+            Swal.fire({
+                icon: 'warning',
+                title: 'Warning!',
+                text: @json(session('warning')),
+                confirmButtonColor: '#0B6790'
+            });
+        @endif
 
-    @if(session('info'))
-        toastr.info("{{ session('info') }}");
-    @endif
-</script>
+        @if(session('info'))
+            Swal.fire({
+                icon: 'info',
+                title: 'Info',
+                text: @json(session('info')),
+                confirmButtonColor: '#0B6790'
+            });
+        @endif
+    });
+  </script>
 
 <!-- ./wrapper -->
  	<!-- CONTENT -->

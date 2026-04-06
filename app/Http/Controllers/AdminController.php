@@ -532,7 +532,7 @@ public function reasons_create()
                         ->with('success', 'Service detail deleted successfully.');
     }
 
-    public function consultationServices()
+   public function consultationServices()
     {
         $consultationServices = ConsultingServices::latest()->get();
         return view('Backend.Pages.Consultation_services.index', compact('consultationServices'));

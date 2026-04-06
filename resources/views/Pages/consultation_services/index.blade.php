@@ -22,85 +22,21 @@
             <h2 class="mt-4 text-3xl md:text-4xl font-extrabold text-slate-950">Consultation Services We Provide</h2>
             <p class="mt-3 text-sm md:text-base text-slate-600 max-w-3xl mx-auto">Explore the core accounting and advisory services designed to support your business.</p>
         </div>
+
+        <!-- card1 -->
         <div class="grid gap-8 lg:grid-cols-3">
+                <!-- card1 -->
+        @foreach(($consultationServices ?? []) as $service)
             <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-lg shadow-slate-200/40 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                <img src="{{ asset('storage/uploads/service-details/1775280340_ATO-Australian-Tax-Office-Representation.jpg') }}" alt="Consulting services" class="h-48 w-full rounded-2xl object-cover">
-                <h2 class="mt-5 text-2xl font-bold text-slate-900">Consulting Services</h2>
+                <img src="{{ asset('storage/' . $service->image) }}" alt="  ">
+                <h2 class="mt-5 text-2xl font-bold text-slate-900">{{ $service->title }}</h2>
                 <p class="mt-3 text-sm leading-7 text-slate-600">
-                    We can help your business identify areas negatively affecting profitability and growth and develop solutions
-                    that are practical and technically sound. In addition to acting as a sounding board for management, we provide
-                    comprehensive, flexible strategies that address the issues affecting your business.
+                    {{ $service->description }}
                 </p>
             </div>
-
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-lg shadow-slate-200/40 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                <img src="{{ asset('storage/uploads/service-details/1775370465_Reviews-And-Compilations.jpg') }}" alt="Reviews and compilations" class="h-48 w-full rounded-2xl object-cover">
-                <h2 class="mt-5 text-2xl font-bold text-slate-900">Reviews And Compilations</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">
-                    We view our role in the financial reporting process as a chance to provide constructive solutions for maximising
-                    your company’s profitability and efficiency. We provide financial reporting on different degrees of assurance.
-                </p>
-            </div>
-       
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                <img src="{{ asset('storage/uploads/service-details/1775370234_Financial-Forecasts-And-Projections.jpg') }}" alt="Financial forecasts and projections" class="h-48 w-full rounded-2xl object-cover">
-                <h2 class="mt-5 text-2xl font-bold text-slate-900">Financial Forecasts And Projections</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">
-                    Forecasting is an essential necessity when trying to effectively manage a business and drive it to a profitable position.
-                    From simple projections to complex financial modeling, our experienced accountants can assist you in achieving your
-                    company’s financial goals.
-                </p>
-            </div>
-
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                <img src="{{ asset('storage/uploads/service-details/1775280486_Tax-Preparation-And-Planning.jpg') }}" alt="Tax preparation and planning" class="h-48 w-full rounded-2xl object-cover">
-                <h2 class="mt-5 text-2xl font-bold text-slate-900">Tax Preparation And Planning</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">
-                    We have highly qualified Australian tax accountants with many years of experience to assist with tax planning and
-                    preparation. Having an excellent tax plan and preparation forms a winning combination for our successful individual
-                    and business clients. Whether you are a company, individual or partnership, our experienced staff can develop tax
-                    strategies that can assist you.
-                </p>
-            </div>
-       
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-lg shadow-slate-200/40 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                <img src="{{ asset('storage/uploads/service-details/1775280340_ATO-Australian-Tax-Office-Representation.jpg') }}" alt="ATO representation" class="h-48 w-full rounded-2xl object-cover">
-                <h2 class="mt-5 text-2xl font-bold text-slate-900">ATO (Australian Tax Office) Representation</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">
-                    With our years of experience dealing with the Australian Taxation Office, we can ensure our clients are being properly
-                    represented before the tax regulators.
-                </p>
-            </div>
-
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-lg shadow-slate-200/40 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                <img src="{{ asset('storage/uploads/service-details/1775280189_Trusts-And-The-Preparation-Of-Tax-Returns-For-Trusts.jpg') }}" alt="Trusts and tax returns" class="h-48 w-full rounded-2xl object-cover">
-                <h2 class="mt-5 text-2xl font-bold text-slate-900">Trusts And The Preparation Of Tax Returns For Trusts</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">
-                    Whether you are looking to set up a trust or need us to assist you in the management of a trust, our experience and
-                    knowledge will assist you. We can guide you through the complex process of getting your financial affairs in order.
-                </p>
-            </div>
-       
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                <img src="{{ asset('storage/uploads/service-details/1775279742_Business-Succession-Planning.jpg') }}" alt="Business succession planning" class="h-48 w-full rounded-2xl object-cover">
-                <h2 class="mt-5 text-2xl font-bold text-slate-900">Business Succession Planning</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">
-                    We can assist with the effective coordination of the transition of your business to your successors, which is critical
-                    to ensure its continued success once you decide to remove yourself from the company’s day-to-day operations. With our
-                    experience in tax and other financial matters, we are fully qualified to address the complex issues of business
-                    continuation and can assist you in developing a strategically sound plan.
-                </p>
-            </div>
-
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                <img src="{{ asset('storage/uploads/service-details/1775278311_Buying-And-Selling-A-Business.jpg') }}" alt="Buying and selling a business" class="h-48 w-full rounded-2xl object-cover">
-                <h2 class="mt-5 text-2xl font-bold text-slate-900">Buying And Selling A Business</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">
-                    Structuring the purchase or sale of a business properly is a critical step in the process of buying or selling a
-                    business. Our competent staff has the experience necessary to guide you through the process.
-                </p>
-            </div>
+        @endforeach
         </div>
+            
     </div>
 </section>
 

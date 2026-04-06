@@ -1,11 +1,29 @@
 @extends('layouts.app')
 @section('title', 'Contact Us')
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
 @section('app-content')
 
     @php
         $contactEmail = optional($configer)->contact_email ?? 'info@ascension-accounting.com.au';
         $contactPhone = optional($configer)->contact_num ?? '0497823363';
     @endphp
+
+    @if(session('success'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: "{{ session('success') }}",
+                confirmButtonColor: '#4f46e5'
+            });
+        });
+    </script>
+    @endif
 
     <section class="relative overflow-hidden bg-white pt-28 md:pt-32 lg:pt-36">
         <div class="absolute inset-0">
@@ -113,6 +131,17 @@
                     </div>
 
                     @if (session('success'))
+                        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function () {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success!',
+                                    text: @json(session('success')),
+                                    confirmButtonColor: '#0B6790'
+                                });
+                            });
+                        </script>
                         <div class="mt-8 rounded-3xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-700">
                             {{ session('success') }}
                         </div>
