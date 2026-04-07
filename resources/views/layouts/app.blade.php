@@ -844,11 +844,25 @@
     $stickyPhoneHref = $stickyPhone ?: '0497823363';
     $contactEmail = $configer->contact_email ?? '';
     $address = $configer->address ?? '';
-    $stickyFacebook = $configer->facebook ?: '#';
-    $stickyTwitter = $configer->twitter ?: '#';
-    $stickyLinkedin = $configer->linkedin ?: '#';
-    $stickyIstagram = $configer->instagram ?: '#';
-    $stickyYoutube = $configer->youtube ?: '#';
+    $resolveLink = function ($value) {
+        $value = is_string($value) ? trim($value) : '';
+        if ($value === '' || $value === '#') {
+            return '#';
+        }
+        if (preg_match('#^(https?://|mailto:|tel:)#i', $value)) {
+            return $value;
+        }
+        try {
+            return route($value);
+        } catch (\Throwable $e) {
+            return $value;
+        }
+    };
+    $stickyFacebook = $resolveLink($configer->facebook ?? null);
+    $stickyTwitter = $resolveLink($configer->twitter ?? null);
+    $stickyLinkedin = $resolveLink($configer->linkedin ?? null);
+    $stickyInstagram = $resolveLink($configer->instagram ?? null);
+    $stickyYoutube = $resolveLink($configer->youtube ?? null);
 @endphp
 <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
@@ -881,7 +895,7 @@
           <a href="{{ $stickyFacebook }}" aria-label="Facebook" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10">
             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.24 0-1.62.77-1.62 1.55v1.86h2.76l-.44 2.9h-2.32V22c4.78-.75 8.43-4.91 8.43-9.93z"/></svg>
           </a>
-          <a href="{{ $stickyIstagram }}" aria-label="Instagram" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10">
+          <a href="{{  $stickyInstagram }}" aria-label="Instagram" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10">
             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 6.86A5.14 5.14 0 1 1 6.86 12 5.14 5.14 0 0 1 12 6.86zm0 1.8A3.34 3.34 0 1 0 15.34 12 3.34 3.34 0 0 0 12 8.66z"/></svg>
           </a>
           <a href="{{ $stickyLinkedin }}" aria-label="LinkedIn" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10">
@@ -1123,13 +1137,13 @@
               <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-5">
                 <p class="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">Follow Us On</p>
                 <div class="mt-4 flex flex-wrap gap-3">
-                  <a href="#" aria-label="Facebook" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white">
+                  <a href="{{ $stickyFacebook  }}" aria-label="Facebook" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white">
                     <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.23.2 2.23.2v2.46h-1.25c-1.24 0-1.62.77-1.62 1.55v1.86h2.76l-.44 2.9h-2.32V22c4.78-.75 8.43-4.91 8.43-9.93z"/></svg>
                   </a>
-                  <a href="#" aria-label="Instagram" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white">
+                  <a href="{{ $stickyInstagram }}" aria-label="Instagram" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white">
                     <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 6.86A5.14 5.14 0 1 1 6.86 12 5.14 5.14 0 0 1 12 6.86zm0 1.8A3.34 3.34 0 1 0 15.34 12 3.34 3.34 0 0 0 12 8.66z"/></svg>
                   </a>
-                  <a href="#" aria-label="LinkedIn" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white">
+                  <a href="{{ $stickyLinkedin }}" aria-label="LinkedIn" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-white">
                     <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3A2.01 2.01 0 1 0 5.3 7.02 2.01 2.01 0 0 0 5.25 3zm6.85 5.5H8.82V20h3.28v-6.03c0-1.59.3-3.13 2.28-3.13 1.95 0 1.97 1.82 1.97 3.23V20h3.29v-6.6c0-3.24-.7-5.73-4.49-5.73-1.82 0-3.04 1-3.54 1.95h-.05V8.5z"/></svg>
                   </a>
                 </div>
@@ -1185,9 +1199,9 @@
         <div>
           <h3 class="text-lg font-bold text-white">Contact Us</h3>
           <div class="mt-5 space-y-3 text-sm text-slate-300">
-            <p> {{ $address }}</p>
-            <p><a href="mailto:info@ascension-accounting.com.au" class="hover:text-white transition-colors">{{ $contactEmail }}</a></p>
-            <p><a href="tel:0497823363" class="hover:text-white transition-colors">{{ $stickyPhoneHref }}</a></p>
+            <p>{{ $address ?? '18 Hillcrest Street Wiley Park NSW 2195, Australia' }}</p>
+            <p><a href="mailto:info@ascension-accounting.com.au" class="hover:text-white transition-colors">{{ $contactEmail ?? 'info@ascension-accounting.com.au' }}</a></p>
+            <p><a href="tel:0497823363" class="hover:text-white transition-colors">{{ $stickyPhoneHref ?? '0497823363' }}</a></p>
           </div>
         </div>
       </div>
@@ -1199,21 +1213,21 @@
   </footer>
   <div class="sticky-contact" aria-label="Sticky social links">
     <div class="sticky-social-list">
-      <a href="{{ $stickyFacebook }}" target="_blank" rel="noopener noreferrer" class="sticky-social-link sticky-social-facebook" aria-label="Visit Facebook">
+      <a href="{{ $stickyFacebook ?? '#' }}" target="_blank" rel="noopener noreferrer" class="sticky-social-link sticky-social-facebook" aria-label="Visit Facebook">
         <span class="sticky-social-ring"></span>
         <i class="fa-brands fa-facebook-f text-lg"></i>
       </a>
-      <a href="{{ $stickyTwitter }}" target="_blank" rel="noopener noreferrer" class="sticky-social-link sticky-social-twitter" aria-label="Visit Twitter">
+      <a href="{{ $stickyTwitter ?? '#' }}" target="_blank" rel="noopener noreferrer" class="sticky-social-link sticky-social-twitter" aria-label="Visit Twitter">
         <span class="sticky-social-ring"></span>
         <i class="fa-brands fa-twitter text-lg"></i>
       </a>
-      <a href="{{ $stickyYoutube }}" target="_blank" rel="noopener noreferrer" class="sticky-social-link sticky-social-youtube" aria-label="Visit YouTube">
+      <a href="{{ $stickyYoutube ?? '#' }}" target="_blank" rel="noopener noreferrer" class="sticky-social-link sticky-social-youtube" aria-label="Visit YouTube">
         <span class="sticky-social-ring"></span>
         <i class="fa-brands fa-youtube text-lg"></i>
       </a>
     </div>
 
-    <a href="https://wa.me/{{ $stickyPhoneHref }}" target="_blank" rel="noopener noreferrer" class="sticky-contact-cta" aria-label="Chat with us on WhatsApp">
+    <a href="https://wa.me/{{ $stickyPhoneHref ?? '0497823363' }}" target="_blank" rel="noopener noreferrer" class="sticky-contact-cta" aria-label="Chat with us on WhatsApp">
       <span class="sticky-contact-label">Chat With Us</span>
       <span class="sticky-contact-button">
         <span class="sticky-contact-ring"></span>
