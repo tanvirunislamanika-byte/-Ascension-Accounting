@@ -23,19 +23,32 @@
             <p class="mt-3 text-sm md:text-base text-slate-600 max-w-3xl mx-auto">Explore the core accounting and advisory services designed to support your business.</p>
         </div>
 
-        <!-- card1 -->
-        <div class="grid gap-8 lg:grid-cols-3">
-                <!-- card1 -->
-        @foreach(($consultationServices ?? []) as $service)
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 shadow-lg shadow-slate-200/40 transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                <img src="{{ asset('storage/' . $service->image) }}" alt="  ">
-                <h2 class="mt-5 text-2xl font-bold text-slate-900">{{ $service->title }}</h2>
-                <p class="mt-3 text-sm leading-7 text-slate-600">
-                    {{ $service->description }}
-                </p>
-            </div>
-        @endforeach
+        <div class="grid gap-10 lg:grid-cols-2 xl:grid-cols-3">
+
+    @foreach(($consultationServices ?? []) as $service)
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-xl">
+
+            <!-- Image (height komano) -->
+            <img 
+                src="{{ asset('storage/' . $service->image) }}" 
+                alt="{{ $service->title }}"
+                class="h-40 w-full rounded-2xl object-cover"
+            >
+
+            <!-- Title -->
+            <h2 class="mt-4 text-xl font-bold text-slate-900">
+                {{ $service->title }}
+            </h2>
+
+            <!-- Description (line clamp for height control) -->
+            <p class="mt-2 text-sm leading-6 text-slate-600 line-clamp-3">
+                {{ $service->description }}
+            </p>
+
         </div>
+    @endforeach
+
+</div>
             
     </div>
 </section>
