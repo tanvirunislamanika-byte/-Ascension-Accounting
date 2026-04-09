@@ -931,7 +931,6 @@
                     </span>
                 </a>
 
-                <a href="{{ route('home') }}" class="mobile-home-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">Home</a>
 
                 <!-- Nav Links -->
                 <div class="hidden lg:flex items-center">
