@@ -323,6 +323,7 @@
 
 
 <!-- TESTIMONIAL SECTION -->
+@if(($testimonial ?? collect())->where('is_active', true)->count() > 0)
 <section class="py-24 bg-[var(--bg-secondary)]">
     <div class="max-w-7xl mx-auto px-6">
         <div class="text-center mb-12">
@@ -424,6 +425,7 @@
         </div>
     </div>
 </section>
+@endif
 
 <!-- CONTACT CTA SECTION -->
 <section class="py-24 bg-white">
