@@ -68,7 +68,7 @@ class HomePageController extends Controller
     }
     
     
-    public function contact_store(Request $request)
+public function contact_store(Request $request)
 {
     $request->validate([
         'name' => 'required',
@@ -89,27 +89,7 @@ class HomePageController extends Controller
 
     $config = Configer::latest()->first();
 
-    if (!$config || !$config->contact_email || !$config->app_password) {
-        return redirect()->back()->with('error', 'Email configuration not found.');
-    }
-
-    $contact_email = $config->contact_email;
-    $app_password  = $config->app_password;
-
-    config([
-        'mail.mailers.dynamic_smtp' => [
-            'transport'  => 'smtp',
-            'host'       => 'smtp.gmail.com',
-            'port'       => 587,
-            'encryption' => 'tls',
-            'username'   => $contact_email,
-            'password'   => $app_password,
-            'timeout'    => null,
-        ],
-        'mail.from.address' => $contact_email,
-        'mail.from.name'    => 'My Website',
-    ]);
-
+    // Prepare data
     $contactData = [
         'name'    => $request->name,
         'email'   => $request->email,
@@ -118,13 +98,42 @@ class HomePageController extends Controller
         'message' => $request->message,
     ];
 
-    Mail::mailer('dynamic_smtp')->send('emails.email', ['contact' => $contactData], function ($message) use ($contact_email, $request) {
-        $message->to($contact_email)
-                ->subject('New Contact Form Submission')
-                ->from($contact_email, 'My Website')
-                ->replyTo($request->email, $request->name);
-    });
+    // ✅ Only send email if config exists AND both fields are not empty
+    if (!empty($config?->contact_email) && !empty($config?->app_password)) {
 
+        $contact_email = $config->contact_email;
+        $app_password  = $config->app_password;
+
+        config([
+            'mail.mailers.dynamic_smtp' => [
+                'transport'  => 'smtp',
+                'host'       => 'smtp.gmail.com',
+                'port'       => 587,
+                'encryption' => 'tls',
+                'username'   => $contact_email,
+                'password'   => $app_password,
+                'timeout'    => null,
+            ],
+            'mail.from.address' => $contact_email,
+            'mail.from.name'    => 'My Website',
+        ]);
+
+        try {
+            Mail::mailer('dynamic_smtp')->send(
+                'emails.email',
+                ['contact' => $contactData],
+                function ($message) use ($contact_email, $request) {
+                    $message->to($contact_email)
+                            ->subject('New Contact Form Submission')
+                            ->from($contact_email, 'My Website')
+                            ->replyTo($request->email, $request->name);
+                }
+            );
+        } catch (\Exception $e) {
+            // ✅ Ignore mail error silently (optional: log it)
+            \Log::error('Mail send failed: ' . $e->getMessage());
+        }
+    }
     return redirect()->back()->with('success', 'Your contact request has been submitted successfully!');
 }
 
