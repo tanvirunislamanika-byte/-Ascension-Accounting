@@ -40,8 +40,8 @@
 <section class="py-20">
     <div class="max-w-7xl mx-auto px-4">
 
-        <!-- Intro Highlight Box -->
-        <div class="bg-white p-10 rounded-2xl shadow-xl mb-16 border-l-4 border-sky-500 relative overflow-hidden">
+        <!-- Intro Highlight Box (Modified: Left & Right Border) -->
+        <div class="bg-white p-10 rounded-2xl shadow-xl mb-16 border-l-4 border-r-4 border-sky-500 relative overflow-hidden">
             
             <div class="absolute top-0 right-0 w-32 h-32 bg-sky-50 rounded-full -mr-16 -mt-16"></div>
 
@@ -57,7 +57,7 @@
                     </h2>
                 </div>
 
-                {{-- ✅ POINT WISE DYNAMIC --}}
+                {{-- POINT WISE DYNAMIC --}}
                 @php
                     $points = explode("\n", optional($serviceDetail)->details_content);
                 @endphp
@@ -77,7 +77,7 @@
         </div>
 
 
-        {{-- ❌ FALLBACK CONTENT --}}
+        {{-- FALLBACK CONTENT --}}
         @if(!$serviceDetail || !$serviceDetail->details_content)
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">

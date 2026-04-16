@@ -47,16 +47,14 @@
                 </div>
 
                 <!-- Headline -->
-                <h1 class="reveal text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 text-[var(--text-primary)]" data-delay="100">
-                    Creating The Best
-                    <span class="text-accent-gradient"> Accounting</span>
-                    <br>Solution.
-                </h1>
+                <h1 class="reveal text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 text-accent-gradient" data-delay="100">
+    Creating the Best Accounting<br>Solution.
+</h1>
 
                 <!-- Subheadline -->
                 <p class="reveal text-lg text-[var(--text-secondary)] mb-8 max-w-lg mx-auto lg:mx-0" data-delay="200">
-                    Ascension Accounting specializes in a range of accounting services, providing exceptional support. We manage your books, allowing you to focus less on worries and more on living. Our accounting firm operates entirely online.
-                </p>
+    Ascension Accounting Specialises in a range of accounting services, providing exceptional support. We manage your books so you can focus less on worries and more on living. Our accounting firm operates entirely online.
+</p>
 
                 <!-- CTA Buttons -->
                 <div class="reveal flex flex-wrap gap-4 justify-center lg:justify-start mb-12" data-delay="300">
@@ -124,31 +122,10 @@
                 </div>
 
                 <!-- Floating Card 2 -->
-                <div class="floating-card floating-card-2 w-56">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-medium text-[var(--text-secondary)]">Total Revenue</span>
-                        <span class="text-xs text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full">+24.5%</span>
-                    </div>
-                    <div class="text-2xl font-bold mb-3 text-[var(--text-primary)]">$124,500</div>
-                    <div class="h-14 flex items-end gap-1.5">
-                        <div class="chart-bar flex-1 opacity-40" style="height: 40%"></div>
-                        <div class="chart-bar flex-1 opacity-50" style="height: 60%"></div>
-                        <div class="chart-bar flex-1 opacity-45" style="height: 45%"></div>
-                        <div class="chart-bar flex-1 opacity-70" style="height: 80%"></div>
-                        <div class="chart-bar flex-1 opacity-55" style="height: 65%"></div>
-                        <div class="chart-bar flex-1 opacity-80" style="height: 90%"></div>
-                        <div class="chart-bar flex-1" style="height: 100%"></div>
-                    </div>
-                </div>
+                
+                    
 
-                <!-- Floating Card 3 -->
-                <div class="floating-card floating-card-3 px-5 py-3.5">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-                        <span class="text-sm font-semibold text-[var(--text-primary)]">Live: 142 Active Rentals</span>
-                    </div>
-                </div>
-            </div>
+               
         </div>
     </div>
 </section>
@@ -158,9 +135,13 @@
 <section id="services" class="py-24 bg-[aliceblue]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[var(--accent-dark)]">What We Do</span>
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4 mb-4">We provide the best services</h2>
-        <p class="text-gray-600 max-w-4xl mx-auto mb-12 leading-relaxed">We handle your financial, accounting, and taxation needs so you can focus on growing your core business. Trust our local team of accounting experts to guide and support your business operations through the preparation and filing of company tax declarations, maintaining the company accounts, and provision of treasury services.</p>
-        
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4 mb-4">
+    We provide the best services
+</h2>
+
+<p class="text-gray-600 max-w-4xl mx-auto mb-12 leading-relaxed">
+    We handle your financial, accounting and taxation needs so you can focus on growing your core business. Trust our local team of accounting experts to guide and support your business operations through the preparation and filing of company tax returns, maintaining company accounts and the provision of treasury services.
+</p>
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
             
            @foreach($services->where('status', 'enable') as $service)
@@ -231,7 +212,7 @@
                             <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-[var(--accent-dark)]">
                                 <i class="fas fa-file-signature text-xl"></i>
                             </div>
-                            <h3 class="text-lg font-bold text-slate-900">ATO Registered</h3>
+                            <h3 class="text-lg font-bold text-slate-900">TPB Registered</h3>
                         </div>
                         <p class="text-sm leading-7 text-slate-600">Trusted tax services with compliance-focused advice backed by recognised professional registration.</p>
                     </div>

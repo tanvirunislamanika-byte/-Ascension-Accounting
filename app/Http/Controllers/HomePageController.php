@@ -51,7 +51,7 @@ class HomePageController extends Controller
     public function services(){
         $data = [];
         $data['configer'] = Configer::latest()->first();
-        $data['services'] = Service::latest()->get();
+        $data['services'] = Service::get();
         return view("Pages.services", $data);
     }
     public function clients(){

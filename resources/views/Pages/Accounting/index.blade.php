@@ -62,16 +62,23 @@
                     $points = explode("\n", optional($serviceDetail)->details_content);
                 @endphp
 
-                <ul class="space-y-3 text-gray-700 text-lg">
-                    @foreach($points as $point)
-                        @if(trim($point))
-                            <li class="flex items-start gap-2">
-                                <span class="text-sky-500 mt-1">✔</span>
-                                <span>{{ $point }}</span>
-                            </li>
-                        @endif
-                    @endforeach
-                </ul>
+        <ul class="space-y-3 text-gray-700 text-lg">
+    @foreach($points as $point)
+        @php
+            $trimmed = trim($point);
+            $isQuoted = str_starts_with($trimmed, '"') && str_ends_with($trimmed, '"');
+            $cleanText = $isQuoted ? trim($trimmed, '"') : $trimmed;
+        @endphp
+
+        @if($cleanText)
+            <li>
+                <span class="{{ $isQuoted ? 'font-semibold text-sky-400' : '' }}">
+                    {{ $cleanText }}
+                </span>
+            </li>
+        @endif
+    @endforeach
+</ul>
 
             </div>
         </div>

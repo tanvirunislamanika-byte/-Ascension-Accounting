@@ -971,7 +971,7 @@
                             </a>
                             <div class="nav-dropdown">
                                 @php
-                                    $serviceDetails = \App\Models\ServiceDetail::where('service_id', $topService->id)->where('status', 'enable')->get();
+                                    $serviceDetails = \App\Models\ServiceDetail::where('service_id', $topService->id)->where('status', 'enable')->latest()->get();
                                 @endphp
                                 @foreach($serviceDetails as $detail)
                                     <a href="{{ route($serviceRoute, $detail->id) }}" class="dropdown-link {{ request()->routeIs($serviceRoute) && request()->route('id') == $detail->id ? 'dropdown-link-active' : '' }}">{{ $detail->page_title }}</a>

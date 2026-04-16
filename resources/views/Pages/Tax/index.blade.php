@@ -42,31 +42,46 @@
 
             <!-- Intro Highlight Box -->
             <div class="bg-white p-10 rounded-2xl shadow-xl mb-16 border-l-4 border-sky-500 relative overflow-hidden">
+
+                {{-- decorative background circle --}}
                 <div class="absolute top-0 right-0 w-32 h-32 bg-sky-50 rounded-full -mr-16 -mt-16 z-0"></div>
+
+                {{-- 🔥 DB image (top-right fixed) --}}
+                @if(optional($serviceDetail)->image)
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUkUldxMY_-azYPDMEsrX0qjtKkjN6pnkqNw&s"
+                        alt="Service Image"
+                        class="absolute top-4 right-4 w-auto h-[300px] object-contain z-10">
+                @endif
+
                 <div class="relative z-10">
-                    <div class="flex items-center mb-4">
+
+                    {{-- heading --}}
+                    <div class="flex items-center mb-6">
                         <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mr-4">
                             <i class="fas fa-user-tie text-2xl text-[#0C4A6E]"></i>
                         </div>
-                        <h2 class="text-2xl md:text-3xl font-bold text-[#0C4A6E]">{{ optional($serviceDetail)->content_heading ?: 'Tax Services' }}</h2>
+
+                        <h2 class="text-2xl md:text-3xl font-bold text-[#0C4A6E]">
+                            {{ optional($serviceDetail)->content_heading ?: 'Tax Services' }}
+                        </h2>
                     </div>
+
                     @php
                         $points = explode("\n", optional($serviceDetail)->details_content);
                     @endphp
 
-                    <ul class="space-y-3 text-gray-700 text-lg">
+                    <ul class="space-y-3 text-gray-700 text-lg pl-2">
                         @foreach($points as $point)
                             @if(trim($point))
-                                <li class="flex items-start gap-2">
-                                    <span class="text-sky-500 mt-1">✔</span>
-                                    <span>{{ $point }}</span>
+                                <li class="leading-relaxed">
+                                    {{ trim($point) }}
                                 </li>
                             @endif
                         @endforeach
                     </ul>
+
                 </div>
             </div>
-
 
                 <!-- Fallback static content if no dynamic content exists -->
                 <!-- Grid Layout for Detailed Content -->
