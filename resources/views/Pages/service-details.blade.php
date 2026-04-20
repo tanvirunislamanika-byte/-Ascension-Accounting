@@ -37,9 +37,9 @@
             <div class="overflow-hidden rounded-[2rem] border border-white/10 bg-white/95 p-6 shadow-2xl shadow-slate-950/30 backdrop-blur-xl sm:p-8">
                 <div class="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-6">
                     @if($service->detail_image)
-                        <img src="{{ asset('storage/' . $service->detail_image) }}" alt="{{ $service->service_name }}" class="mx-auto max-h-72 w-auto rounded-2xl object-contain">
+                        <img src="{{ \App\Support\Media::url($service->detail_image) }}" alt="{{ $service->service_name }}" class="mx-auto max-h-72 w-auto rounded-2xl object-contain">
                     @elseif($service->logo)
-                        <img src="{{ asset('storage/' . $service->logo) }}" alt="{{ $service->service_name }}" class="mx-auto max-h-72 w-auto rounded-2xl object-contain">
+                        <img src="{{ \App\Support\Media::url($service->logo) }}" alt="{{ $service->service_name }}" class="mx-auto max-h-72 w-auto rounded-2xl object-contain">
                     @else
                         <div class="flex min-h-[260px] items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white text-sm font-medium text-slate-400">
                             No service image uploaded

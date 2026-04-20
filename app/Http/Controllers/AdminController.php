@@ -16,6 +16,8 @@ use App\Models\ConsultingServices;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -41,7 +43,13 @@ class AdminController extends Controller
     
     public function services()
     {
-            $services = Service::latest()->get();
+            $servicesQuery = Service::query();
+
+            if (Schema::hasColumn('services', 'sort_order')) {
+                $servicesQuery->orderBy('sort_order');
+            }
+
+            $services = $servicesQuery->latest()->get();
             return view('Backend.Pages.Services.index', compact('services'));
         
     }
@@ -63,23 +71,47 @@ class AdminController extends Controller
             ]);
            // dd($request->all());
 
-            $service = new \App\Models\Service();
-            $service->service_name = $request->service_name;
-            $service->description = $request->description;
-            $service->link = $request->link;
-            $service->status = 'enable'; // Default status
+            try {
+                if (Schema::hasColumn('services', 'sort_order')) {
+                    DB::transaction(function () use ($request) {
+                        // Keep newest service at the top by shifting existing serials.
+                        Service::query()->increment('sort_order');
 
-            if ($request->hasFile('logo')) {
-                $file = $request->file('logo');
-                $filename = time() . '_' . $file->getClientOriginalName();
-                $path = $file->storeAs('uploads/services', $filename, 'public');
-                $service->logo = $path;
-            }
+                        $service = new Service();
+                        $service->service_name = $request->service_name;
+                        $service->description = $request->description;
+                        $service->link = $request->link;
+                        $service->status = 'enable'; // Default status
+                        $service->sort_order = 1;
 
-            // Save the service
-            if ($service->save()) {
+                        if ($request->hasFile('logo')) {
+                            $file = $request->file('logo');
+                            $filename = time() . '_' . $file->getClientOriginalName();
+                            $path = $file->storeAs('uploads/services', $filename, 'public');
+                            $service->logo = $path;
+                        }
+
+                        $service->save();
+                    });
+                } else {
+                    $service = new Service();
+                    $service->service_name = $request->service_name;
+                    $service->description = $request->description;
+                    $service->link = $request->link;
+                    $service->status = 'enable'; // Default status
+
+                    if ($request->hasFile('logo')) {
+                        $file = $request->file('logo');
+                        $filename = time() . '_' . $file->getClientOriginalName();
+                        $path = $file->storeAs('uploads/services', $filename, 'public');
+                        $service->logo = $path;
+                    }
+
+                    $service->save();
+                }
+
                 return redirect()->route('admin.services')->with('success', 'Service created successfully.');
-            } else {
+            } catch (\Throwable $e) {
                 return redirect()->back()->with('error', 'Failed to create service.');
             }
         }
@@ -126,7 +158,15 @@ class AdminController extends Controller
         }
 
         // Delete the service record
+        $deletedSortOrder = (int) ($service->sort_order ?? 0);
         $service->delete();
+
+        // Close the gap in serials to keep ordering continuous.
+        if (Schema::hasColumn('services', 'sort_order') && $deletedSortOrder > 0) {
+            Service::query()
+                ->where('sort_order', '>', $deletedSortOrder)
+                ->decrement('sort_order');
+        }
 
         return redirect()->back()->with('success', 'Service deleted successfully.');
     }
@@ -144,7 +184,7 @@ class AdminController extends Controller
     public function service_details_index($service_id)
     {
         $service = Service::findOrFail($service_id);
-        $details = ServiceDetail::where('service_id', $service_id)->latest()->get();
+        $details = ServiceDetail::where('service_id', $service_id)->get();
         
         return view("Backend.Pages.Services.service-details", [
             'service' => $service,

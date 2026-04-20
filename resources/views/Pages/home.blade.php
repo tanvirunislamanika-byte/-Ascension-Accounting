@@ -147,10 +147,10 @@
            @foreach($services->where('status', 'enable') as $service)
             <div class="bg-white border border-black/10 rounded-2xl p-8 shadow-sm hover:shadow-xl transition duration-300 group text-center">
                 
-                <div class="mx-auto w-16 h-16 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
+                <div class="mx-auto w-20 h-20 border border-[var(--accent)] bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[var(--accent)] transition duration-300">
 
                 @if($service->logo)
-                    <img src="{{ asset('storage/' . $service->logo) }}" alt="{{ $service->service_name }} logo" class="w-10 h-10 object-contain">
+                    <img src="{{ \App\Support\Media::url($service->logo) }}" alt="{{ $service->service_name }} logo" class="w-full h-full object-contain p-3">
                 @else
                     <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">No Logo</span>
                 @endif
@@ -167,7 +167,54 @@
 
             </div>
             @endforeach
-           
+            <!-- Card Container - Added 'group' class for hover effect -->
+    <div class="group bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden max-w-sm w-full text-center p-10">
+        
+        <!-- Top Icon Section - Applied your provided style -->
+        <!-- bg-blue-50 (Light Blue Background), border-teal-600, rounded-2xl -->
+        <div class="mx-auto w-20 h-20 border border-teal-600 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-600 transition duration-300">
+            
+            <!-- Icon: Color changes to white on hover -->
+            <svg class="w-10 h-10 text-teal-600 group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <!-- Building Icon -->
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+        </div>
+
+        <!-- Middle Title Section -->
+        <h3 class="text-3xl font-bold text-gray-800 mb-4 tracking-tight">
+            Company Registration
+        </h3>
+
+        <!-- Bottom Description Section -->
+        <p class="text-gray-600 text-base leading-relaxed">
+            <span class="font-semibold text-black">Ascension Accounting:</span> Your Partner in Business Success. We are committed to supporting your business journey from inception to growth, offering comprehensive company registration services.
+        </p>
+
+    </div>
+
+    <div class="group bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden max-w-sm w-full text-center p-10">
+        
+        <!-- Top Icon Section -->
+        <div class="mx-auto w-20 h-20 border border-teal-600 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-600 transition duration-300">
+            
+            <!-- Lightbulb Icon -->
+            <svg class="w-10 h-10 text-teal-600 group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+        </div>
+
+        <!-- Middle Title Section -->
+        <h3 class="text-3xl font-bold text-gray-800 mb-4 tracking-tight">
+            Consulting Services
+        </h3>
+
+        <!-- Bottom Description Section -->
+        <p class="text-gray-600 text-base leading-relaxed">
+            Ascension Accounting offers a comprehensive range of services to all our clients. We are an accounting firm based in Sydney, Australia. We can help your business identify areas negatively affecting profitability and growth and develop solutions.
+        </p>
+
+    </div>
         </div>
     </div>
 </section>
@@ -372,7 +419,7 @@
                             <div class="flex items-center gap-4">
                                 <div class="h-14 w-14 overflow-hidden rounded-full bg-slate-100">
                                     @if($item->avatar)
-                                        <img src="{{ asset('storage/' . $item->avatar) }}" alt="{{ $item->name }}" class="h-full w-full object-cover">
+                                        <img src="{{ \App\Support\Media::url($item->avatar) }}" alt="{{ $item->name }}" class="h-full w-full object-cover">
                                     @endif
                                 </div>
                                 <div>

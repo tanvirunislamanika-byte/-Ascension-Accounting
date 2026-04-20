@@ -30,7 +30,7 @@
 
             <!-- Image (height komano) -->
             <img 
-                src="{{ asset('storage/' . $service->image) }}" 
+                src="{{ \App\Support\Media::url($service->image) }}" 
                 alt="{{ $service->title }}"
                 class="h-40 w-full rounded-2xl object-cover"
             >

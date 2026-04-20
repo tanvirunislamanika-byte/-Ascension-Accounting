@@ -946,7 +946,11 @@
                     <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'nav-link-active' : '' }}">Home</a>
 
                     @php
-                        $topServices = \App\Models\Service::where('status', 'enable')->get();
+                        $topServicesQuery = \App\Models\Service::where('status', 'enable');
+                        if (\Illuminate\Support\Facades\Schema::hasColumn('services', 'sort_order')) {
+                            $topServicesQuery->orderBy('sort_order');
+                        }
+                        $topServices = $topServicesQuery->latest()->get();
                     @endphp
                     @foreach($topServices as $topService)
                         @php
@@ -1010,7 +1014,11 @@
             </div>
 
             @php
-                $mobileServices = \App\Models\Service::where('status', 'enable')->get();
+                $mobileServicesQuery = \App\Models\Service::where('status', 'enable');
+                if (\Illuminate\Support\Facades\Schema::hasColumn('services', 'sort_order')) {
+                    $mobileServicesQuery->orderBy('sort_order');
+                }
+                $mobileServices = $mobileServicesQuery->latest()->get();
             @endphp
             @foreach($mobileServices as $mobileService)
                 @php

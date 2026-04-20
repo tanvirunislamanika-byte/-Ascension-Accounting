@@ -5,7 +5,7 @@
     <!-- Hero Section -->
     <section class="relative h-80 w-full overflow-hidden">
         <!-- Background Image -->
-        <img src="{{ $serviceDetail && $serviceDetail->image ? asset('storage/' . $serviceDetail->image) : asset('Frontend/service-hero.jpg') }}"
+        <img src="{{ $serviceDetail && $serviceDetail->image ? \App\Support\Media::url($serviceDetail->image) : asset('Frontend/service-hero.jpg') }}"
              alt="{{ optional($serviceDetail)->page_title ?: optional($service)->service_name ?: 'Service Details' }}"
              class="absolute inset-0 w-full h-full object-cover">
         <div class="absolute inset-0 bg-[#0C4A6E]/70"></div>
@@ -50,7 +50,7 @@
             <!-- Service Image if available -->
             @if($service->logo)
             <div class="text-center mb-16">
-                <img src="{{ asset('storage/' . $service->logo) }}"
+                <img src="{{ \App\Support\Media::url($service->logo) }}"
                      alt="{{ $service->service_name }}"
                      class="max-w-full h-auto rounded-2xl shadow-xl mx-auto">
             </div>

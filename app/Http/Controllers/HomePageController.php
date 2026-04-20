@@ -140,22 +140,22 @@ public function contact_store(Request $request)
     public function tax($id){
         $data = [];
         $data['configer'] = Configer::latest()->first();
-        $data['serviceDetail'] = ServiceDetail::findOrFail($id);
-        $data['service'] = $data['serviceDetail']->service;
+        $data['serviceDetail'] = ServiceDetail::find($id);
+        $data['service'] = $data['serviceDetail'] ? $data['serviceDetail']->service : null;
         return view("Pages.Tax.index", $data);
     }
     public function bookkeeping($id){
         $data = [];
         $data['configer'] = Configer::latest()->first();
-        $data['serviceDetail'] = ServiceDetail::findOrFail($id);
-        $data['service'] = $data['serviceDetail']->service;
+        $data['serviceDetail'] = ServiceDetail::find($id);
+        $data['service'] = $data['serviceDetail'] ? $data['serviceDetail']->service : null;
         return view("Pages.Bookkeeping.index", $data);
     }
     public function accounting($id){
         $data = [];
         $data['configer'] = Configer::latest()->first();
-        $data['serviceDetail'] = ServiceDetail::findOrFail($id);
-        $data['service'] = $data['serviceDetail']->service;
+        $data['serviceDetail'] = ServiceDetail::find($id);
+        $data['service'] = $data['serviceDetail'] ? $data['serviceDetail']->service : null;
         return view("Pages.Accounting.index", $data);
     }
 

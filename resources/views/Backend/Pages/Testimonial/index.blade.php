@@ -79,7 +79,7 @@ input[type="radio"]:checked ~ .star-label {
                         <!-- VIEW MODE -->
                         <div id="view-mode-{{ $item->id }}" class="p-6 flex flex-col h-full">
                             <div class="flex items-center gap-4 mb-4">
-                            <img src="{{ $item->avatar ? asset('storage/' . $item->avatar) : 'https://ui-avatars.com/api/?name=' . urlencode($item->name) }}"
+                            <img src="{{ $item->avatar ? \App\Support\Media::url($item->avatar) : 'https://ui-avatars.com/api/?name=' . urlencode($item->name) }}"
                                 class="w-14 h-14 rounded-full object-cover border-2 border-slate-100">
 
 
@@ -133,7 +133,7 @@ input[type="radio"]:checked ~ .star-label {
                             <div class="space-y-3">
                                 <!-- IMAGE UPDATE -->
                                 <div class="flex items-center gap-3">
-                                        <img src="{{ $item->avatar ? asset('storage/' . $item->avatar) : 'https://ui-avatars.com/api/?name=' . urlencode($item->name) }}"
+                                        <img src="{{ $item->avatar ? \App\Support\Media::url($item->avatar) : 'https://ui-avatars.com/api/?name=' . urlencode($item->name) }}"
                                         id="preview-image-{{ $item->id }}"
                                         class="w-14 h-14 rounded-full object-cover border">
 

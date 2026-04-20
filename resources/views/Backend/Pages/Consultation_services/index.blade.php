@@ -33,7 +33,7 @@
                             <tr class="hover:bg-gray-50">
                                 <td class="px-4 py-3">
                                     @if(!empty($service->image))
-                                        <img src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->title }}" class="h-12 w-16 rounded-lg object-cover border">
+                                        <img src="{{ \App\Support\Media::url($service->image) }}" alt="{{ $service->title }}" class="h-12 w-16 rounded-lg object-cover border">
                                     @else
                                         <span class="text-xs text-gray-400">No image</span>
                                     @endif

@@ -46,7 +46,7 @@
             <label class="block font-medium">Logo</label>
 
             @if($service->logo)
-                <img src="{{ asset('storage/'.$service->logo) }}" class="w-20 mb-2">
+                <img src="{{ \App\Support\Media::url($service->logo) }}" class="w-20 mb-2">
             @endif
 
             <input type="file" name="logo">

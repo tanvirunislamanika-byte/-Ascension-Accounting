@@ -55,7 +55,7 @@
 
                     <!-- Logo -->
                     <div class="flex-shrink-0">
-                        <img src="{{ asset('storage/' . $client->logo) }}" alt="{{ $client->name }}" class="w-auto h-[100px] object-contain rounded-lg border border-slate-100 bg-white p-2">
+                        <img src="{{ \App\Support\Media::url($client->logo) }}" alt="{{ $client->name }}" class="w-auto h-[100px] object-contain rounded-lg border border-slate-100 bg-white p-2">
                     </div>
 
                     <!-- Name & Opinion -->

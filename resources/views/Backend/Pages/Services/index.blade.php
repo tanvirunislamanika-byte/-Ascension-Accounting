@@ -94,7 +94,7 @@
                                         <div class="flex items-center gap-4">
                                             <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
                                                 @if($service->logo)
-                                                    <img src="{{ asset('storage/' . $service->logo) }}" alt="{{ $service->service_name }} logo" class="h-full w-full object-cover">
+                                                    <img src="{{ \App\Support\Media::url($service->logo) }}" alt="{{ $service->service_name }} logo" class="h-full w-full object-cover">
                                                 @else
                                                     <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">No Logo</span>
                                                 @endif
@@ -175,7 +175,7 @@
                         <div class="flex items-start gap-4">
                             <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
                                 @if($service->logo)
-                                    <img src="{{ asset('storage/' . $service->logo) }}" alt="{{ $service->service_name }} logo" class="h-full w-full object-cover">
+                                    <img src="{{ \App\Support\Media::url($service->logo) }}" alt="{{ $service->service_name }} logo" class="h-full w-full object-cover">
                                 @else
                                     <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">No Logo</span>
                                 @endif

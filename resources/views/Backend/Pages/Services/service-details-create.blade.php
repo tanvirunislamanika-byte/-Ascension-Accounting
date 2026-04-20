@@ -122,7 +122,7 @@
                     <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
                         <p class="mb-3 text-xs font-semibold text-slate-600">Current Image:</p>
                         <img 
-                            src="{{ asset('storage/' . $detail->image) }}" 
+                            src="{{ \App\Support\Media::url($detail->image) }}" 
                             alt="{{ $detail->page_title }}" 
                             class="h-32 w-auto rounded-xl object-cover">
                     </div>

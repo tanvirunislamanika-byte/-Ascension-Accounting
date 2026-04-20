@@ -21,7 +21,7 @@
                     <div class="group bg-white p-6 rounded-xl border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center h-full">
                         <div class="w-auto h-[100px] bg-white rounded-xl border-2 p-2 flex items-center justify-center mb-4 border-transparent group-hover:border-[var(--primary-color)] group-hover:shadow-sm transition-all duration-300">
                             <!-- Dynamic Image Source -->
-                            <img class="h-full w-full rounded object-contain" src="{{ asset('storage/' . $client->logo) }}" alt="{{ $client->name }}">
+                            <img class="h-full w-full rounded object-contain" src="{{ \App\Support\Media::url($client->logo) }}" alt="{{ $client->name }}">
                         </div>
                         <h3 class="font-semibold text-slate-800">{{ $client->name }}</h3>
                     </div>

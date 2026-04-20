@@ -41,7 +41,7 @@
                     <td>{{ $loop-> index + 1 }}</td>
                     <td class="d-flex">
                         <div class="m-auto" style="width: auto; d-flex height:auto;">
-                            <img style=" margin-auto; width: 40px;height:40px;" src="{{ $data->image ? asset('storage/' . $data->image) : asset('no-profile-img.png') }}" alt="">
+                            <img style=" margin-auto; width: 40px;height:40px;" src="{{ $data->image ? \App\Support\Media::url($data->image) : asset('no-profile-img.png') }}" alt="">
                         </div>
                     </td>
                     <td>{{$data->user->name}}</td>

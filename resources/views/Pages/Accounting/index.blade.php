@@ -59,26 +59,68 @@
 
                 {{-- ✅ POINT WISE DYNAMIC --}}
                 @php
+                    $sideImage = optional($serviceDetail)->image;
+                    $sideImageUrl = null;
+                    if ($sideImage) {
+                        $sideImageUrl = str_starts_with($sideImage, 'http://') || str_starts_with($sideImage, 'https://')
+                            ? $sideImage
+                            : asset('storage/' . ltrim($sideImage, '/'));
+                    }
+                @endphp
+
+                @if($sideImageUrl)
+                    <img
+                        src="{{ $sideImageUrl }}"
+                        alt="{{ optional($serviceDetail)->page_title ?: 'Service image' }}"
+                        class="float-right w-72 md:w-80 aspect-[4/3] object-cover rounded-2xl shadow-lg ml-6 mb-4"
+                        loading="lazy"
+                    >
+                @endif
+
+                @php
                     $points = explode("\n", optional($serviceDetail)->details_content);
                 @endphp
 
-        <ul class="space-y-3 text-gray-700 text-lg">
-    @foreach($points as $point)
-        @php
-            $trimmed = trim($point);
-            $isQuoted = str_starts_with($trimmed, '"') && str_ends_with($trimmed, '"');
-            $cleanText = $isQuoted ? trim($trimmed, '"') : $trimmed;
-        @endphp
+                <ul class="space-y-3 text-gray-700 text-lg">
+                    @foreach($points as $point)
+                        @php
+                            $trimmed = trim($point);
+                            $renderQuoted = function (string $text): string {
+                                $pattern = '/"([^"]*)"|“([^”]*)”/u';
+                                if (!preg_match_all($pattern, $text, $matches, PREG_OFFSET_CAPTURE)) {
+                                    return e($text);
+                                }
 
-        @if($cleanText)
-            <li>
-                <span class="{{ $isQuoted ? 'font-semibold text-sky-400' : '' }}">
-                    {{ $cleanText }}
-                </span>
-            </li>
-        @endif
-    @endforeach
-</ul>
+                                $out = '';
+                                $offset = 0;
+
+                                foreach ($matches[0] as $i => $match) {
+                                    $matchText = $match[0];
+                                    $matchPos = $match[1];
+
+                                    $out .= e(substr($text, $offset, $matchPos - $offset));
+
+                                    $inner = $matches[1][$i][0] !== '' ? $matches[1][$i][0] : $matches[2][$i][0];
+                                    $out .= '<span class="font-bold text-sky-400 text-lg">' . e($inner) . '</span>';
+
+                                    $offset = $matchPos + strlen($matchText);
+                                }
+
+                                $out .= e(substr($text, $offset));
+
+                                return $out;
+                            };
+                        @endphp
+
+                        @if($trimmed !== '')
+                            <li>
+                                {!! $renderQuoted($trimmed) !!}
+                            </li>
+                        @endif
+                    @endforeach
+                </ul>
+
+                <div class="clear-both"></div>
 
             </div>
         </div>

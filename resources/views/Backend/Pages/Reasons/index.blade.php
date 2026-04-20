@@ -30,7 +30,7 @@
     <tr class="bg-white border-b hover:bg-gray-50">
 <td class="px-6 py-4 whitespace-nowrap">
                 @if($reason->icon)
-                <img src="{{ asset('storage/' . $reason->icon) }}" alt="{{ $reason->title }}" class="w-10 h-10 rounded-full object-cover">
+                <img src="{{ \App\Support\Media::url($reason->icon) }}" alt="{{ $reason->title }}" class="w-10 h-10 rounded-full object-cover">
             @else
                 <img src="https://via.placeholder.com/40x40/3B82F6/FFFFFF?text=I1" alt="Icon" class="w-10 h-10 rounded-full object-cover">
             @endif

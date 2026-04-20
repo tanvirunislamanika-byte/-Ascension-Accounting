@@ -62,7 +62,7 @@
                                     <div class="text-sm font-medium text-slate-900">{{ $detail->page_title }}</div>
                                     @if ($detail->image)
                                         <div class="mt-2 flex items-center gap-2">
-                                            <img src="{{ asset('storage/' . $detail->image) }}" alt="{{ $detail->page_title }}" class="h-10 w-10 rounded object-cover">
+                                            <img src="{{ \App\Support\Media::url($detail->image) }}" alt="{{ $detail->page_title }}" class="h-10 w-10 rounded object-cover">
                                         </div>
                                     @endif
                                 </td>
