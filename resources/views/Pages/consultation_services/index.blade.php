@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('app-content')
 
-<section class="relative bg-slate-950 bg-cover bg-center" style="background-image: linear-gradient(120deg, rgba(2, 6, 23, 0.82) 0%, rgba(2, 6, 23, 0.68) 45%, rgba(2, 6, 23, 0.35) 100%), url('{{ asset('storage/uploads/service-details/1775278485_438b9-financial-advisor-768x512.jpg') }}');">
+<section class="relative bg-slate-950 bg-cover bg-center" style="background-image: linear-gradient(120deg, rgba(2, 6, 23, 0.82) 0%, rgba(2, 6, 23, 0.68) 45%, rgba(2, 6, 23, 0.35) 100%), url('{{ asset('storage/uploads/service-details/CONSULTACY.jpg') }}');">
     <div class="max-w-6xl mx-auto px-6 pt-36 pb-24 min-h-[70vh] flex flex-col justify-center">
         <div class="flex flex-col gap-6">
             <p class="text-sm font-semibold uppercase tracking-[0.22em] text-sky-200">Consultation Services</p>

@@ -168,53 +168,84 @@
             </div>
             @endforeach
             <!-- Card Container - Added 'group' class for hover effect -->
-    <div class="group bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden max-w-sm w-full text-center p-10">
+    <!-- Card Container -->
+   <div class="group bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden max-w-sm w-full text-center p-10">
         
-        <!-- Top Icon Section - Applied your provided style -->
-        <!-- bg-blue-50 (Light Blue Background), border-teal-600, rounded-2xl -->
-        <div class="mx-auto w-20 h-20 border border-teal-600 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-600 transition duration-300">
+    <!-- Top Icon Section -->
+    <div class="mx-auto w-20 h-20 bg-[#F0F8FF] rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-[#0B6790] group-hover:bg-[#0B6790] transition-all duration-300">
+        
+        <!-- SVG Icon -->
+        <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             
-            <!-- Icon: Color changes to white on hover -->
-            <svg class="w-10 h-10 text-teal-600 group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <!-- Building Icon -->
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-            </svg>
-        </div>
+            <path class="fill-slate-800" d="M16 8C16 6.89543 16.8954 6 18 6H46C47.1046 6 48 6.89543 48 8V56C48 57.1046 47.1046 58 46 58H18C16.8954 58 16 57.1046 16 56V8Z"/>
+            <path class="fill-white" d="M18 8H46V56H18V8Z"/>
 
-        <!-- Middle Title Section -->
-        <h3 class="text-3xl font-bold text-gray-800 mb-4 tracking-tight">
-            Company Registration
-        </h3>
-
-        <!-- Bottom Description Section -->
-        <p class="text-gray-600 text-base leading-relaxed">
-            <span class="font-semibold text-black">Ascension Accounting:</span> Your Partner in Business Success. We are committed to supporting your business journey from inception to growth, offering comprehensive company registration services.
-        </p>
-
+            <path class="fill-slate-700" d="M24 20H40V24H24V20Z"/>
+            <path class="fill-slate-500" d="M24 28H36V32H24V28Z"/>
+            <path class="fill-slate-500" d="M24 36H38V40H24V36Z"/>
+            
+            <path class="fill-teal-700" d="M42 40V50H26V40L30 36V32H38V36L42 40Z"/>
+            
+            <path class="fill-teal-900" d="M31 43H35V50H31V43Z"/>
+            
+            <path class="fill-white" d="M27 41H30V44H27V41Z"/>
+            <path class="fill-white" d="M36 41H39V44H36V41Z"/>
+            
+            <circle class="fill-orange-500" cx="48" cy="16" r="8"/>
+            <circle class="fill-yellow-400" cx="48" cy="16" r="5"/>
+            <path class="stroke-white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M46 16L47.5 17.5L50.5 14.5"/>
+            
+            <path class="fill-gray-200" d="M40 6L48 14H40V6Z"/>
+        </svg>
     </div>
 
-    <div class="group bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden max-w-sm w-full text-center p-10">
+    <!-- Title -->
+    <h3 class="text-xl font-bold text-gray-800 mb-4 tracking-tight">
+        Company Registration
+    </h3>
+
+    <!-- Description -->
+    <p class="text-gray-600 text-base leading-relaxed">
+        Ascension Accounting offers a comprehensive range of services to all our clients. 
+        We are an accounting firm based in Sydney, Australia. We can help your business 
+        identify areas negatively affecting profitability and growth and develop solutions.
+    </p>
+
+</div>
+  <div class="group bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden max-w-sm w-full text-center p-10">
+    
+    <!-- Icon Box -->
+    <div class="mx-auto w-20 h-20 bg-[#F0F8FF] rounded-2xl flex items-center justify-center mb-6 overflow-hidden border border-[#0B6790] group-hover:bg-[#0B6790] transition-all duration-300">
         
-        <!-- Top Icon Section -->
-        <div class="mx-auto w-20 h-20 border border-teal-600 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-600 transition duration-300">
+        <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             
-            <!-- Lightbulb Icon -->
-            <svg class="w-10 h-10 text-teal-600 group-hover:text-white transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-            </svg>
-        </div>
+            <!-- Briefcase Icon -->
+            <rect x="12" y="20" width="40" height="28" rx="4" fill="#1e293b"/>
+            <rect x="20" y="14" width="24" height="10" rx="2" fill="#0f766e"/>
+            
+            <!-- Handle -->
+            <rect x="28" y="10" width="8" height="4" rx="1" fill="#334155"/>
+            
+            <!-- Inner Lines -->
+            <rect x="16" y="28" width="32" height="2" fill="#cbd5f5"/>
+            <rect x="16" y="34" width="24" height="2" fill="#cbd5f5"/>
 
-        <!-- Middle Title Section -->
-        <h3 class="text-3xl font-bold text-gray-800 mb-4 tracking-tight">
-            Consulting Services
-        </h3>
-
-        <!-- Bottom Description Section -->
-        <p class="text-gray-600 text-base leading-relaxed">
-            Ascension Accounting offers a comprehensive range of services to all our clients. We are an accounting firm based in Sydney, Australia. We can help your business identify areas negatively affecting profitability and growth and develop solutions.
-        </p>
-
+        </svg>
     </div>
+
+    <!-- Title -->
+    <h3 class="text-xl font-bold text-gray-800 mb-4 tracking-tight">
+        Consulting Services
+    </h3>
+
+    <!-- Description -->
+    <p class="text-gray-600 text-base leading-relaxed">
+        Ascension Accounting offers a comprehensive range of services to all our clients. 
+        We are an accounting firm based in Sydney, Australia. We help businesses identify 
+        areas affecting profitability and growth, and provide effective solutions.
+    </p>
+
+</div>
         </div>
     </div>
 </section>
