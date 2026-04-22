@@ -206,9 +206,10 @@
 
     <!-- Description -->
     <p class="text-gray-600 text-base leading-relaxed">
-        Ascension Accounting offers a comprehensive range of services to all our clients. 
-        We are an accounting firm based in Sydney, Australia. We can help your business 
-        identify areas negatively affecting profitability and growth and develop solutions.
+        Ascension Accounting: Your Partner in Business Success At Ascension Accounting, 
+        we are committed to supporting your business journey from inception to growth. 
+        We are excited to offer company registration services to our accounting clients,
+         providing a comprehensive, seamless experience. Why Choose Ascension Accounting for
     </p>
 
 </div>
@@ -241,8 +242,11 @@
     <!-- Description -->
     <p class="text-gray-600 text-base leading-relaxed">
         Ascension Accounting offers a comprehensive range of services to all our clients. 
-        We are an accounting firm based in Sydney, Australia. We help businesses identify 
-        areas affecting profitability and growth, and provide effective solutions.
+        We are an accounting firm based in Sydney, Australia. Australia serving clients in Australia.
+        Consulting Services We can help your business identify areas negatively affecting profitability 
+        and growth and develop solutions that
+
+
     </p>
 
 </div>

@@ -1,5 +1,5 @@
 <footer class="main-footer align-center text-center py-4 px-6">
-    <strong>Copyright &copy; 2021-{{ date('Y') }} <a target="_blank" href="#">CBL</a>.</strong>
+    <strong>Copyright &copy; 2024 <a target="_blank" href="#"> Ascension Accounting</a>.</strong>
     All rights reserved.
     <div class="float-right d-none d-sm-inline-block">
       <b>Version</b> 2.0.1
