@@ -111,12 +111,12 @@
                     };
                 @endphp
 
-                <ul class="space-y-3 text-gray-700 text-lg">
+                <ul class="space-y-3 text-gray-700 text-lg text-justify">
                     @foreach($points as $point)
                         @php $trimmed = trim($point); @endphp
 
                         @if($trimmed !== '')
-                            <li>
+                            <li class="text-justify">
                                 {!! $renderQuoted($trimmed) !!}
                             </li>
                         @endif

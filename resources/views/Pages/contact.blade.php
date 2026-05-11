@@ -25,7 +25,7 @@
     </script>
     @endif
 
-    <section class="relative overflow-hidden bg-white pt-28 md:pt-32 lg:pt-36">
+    <section class="relative overflow-hidden bg-white pt-6 md:pt-32 lg:pt-36">
         <div class="absolute inset-0">
             <img src="https://images.unsplash.com/photo-1554224154-22dec7ec8818?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80"
                  alt="Contact Ascension Accounting"
@@ -116,7 +116,7 @@
         </div>
     </section>
 
-    <section class="bg-slate-50 py-24">
+    <section class="bg-slate-50 py-6">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.08fr_0.92fr]">
                 <div class="rounded-[2rem] border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/70 md:p-10">

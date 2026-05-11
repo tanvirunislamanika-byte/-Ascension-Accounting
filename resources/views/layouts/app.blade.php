@@ -128,6 +128,13 @@
           gap: 12px;
       }
 
+      /* Mobile hide topbar */
+@media (max-width: 1023px) {
+    .topbar {
+        display: none;
+    }
+}
+
       /* Navbar */
       .navbar {
           position: fixed;
@@ -535,20 +542,20 @@
       }
 
       .mobile-menu-panel {
-          width: min(92vw, 420px);
+          width: min(98vw, 420px);
           max-height: 78vh;
           overflow-y: auto;
           background: white;
           border: 1px solid rgba(0, 0, 0, 0.06);
-          border-radius: 28px;
-          padding: 28px 24px;
+          border-radius: 0px;
+          padding: 12px 14px;
           box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
       }
 
       .mobile-menu-group {
           border-top: 1px solid rgba(0, 0, 0, 0.06);
-          padding-top: 18px;
-          margin-top: 18px;
+          padding-top: 10px;
+          margin-top: 10px;
       }
 
       .mobile-menu-group:first-child {
@@ -567,12 +574,16 @@
       }
 
       .mobile-menu-list {
+        width: 100%;
+
           display: flex;
           flex-direction: column;
-          gap: 10px;
-      }
+          gap: 6px;
+}
+      
 
       .mobile-menu-list a {
+
           font-size: 1.1rem;
           font-weight: 600;
           padding: 8px 0;

@@ -2,7 +2,7 @@
 @section('title', 'About Us')
 @section('app-content')
 
-    <section class="relative overflow-hidden bg-white py-8 pt-28 md:pt-32 lg:pt-36">
+    <section class="relative overflow-hidden bg-white py-8 pt-6 md:pt-32 lg:pt-36">
         <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-emerald-100/40 blur-3xl"></div>
         <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-sky-100/50 blur-3xl"></div>
 
@@ -138,7 +138,7 @@
         </div>
     </section>
 
-    <section class="py-24 bg-white">
+    <section class="py-6 bg-white">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
             <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0C4A6E] via-[#075985] to-sky-700 px-6 py-16 md:px-12 md:py-18 lg:px-24 lg:py-20 text-center shadow-2xl shadow-sky-100/80">
                 <div class="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>

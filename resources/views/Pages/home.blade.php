@@ -34,7 +34,7 @@
     </div>
 
     <!-- Content -->
-    <div class="relative z-10 max-w-7xl mx-auto px-6 py-20">
+     <div class="relative z-10 max-w-7xl mx-auto px-6 pt-2 pb-20 sm:py-20">
         <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <!-- Left Content -->
             <div class="text-center lg:text-left">
@@ -132,7 +132,7 @@
 
 
  <!-- SERVICES SECTION -->
-<section id="services" class="py-24 bg-[aliceblue]">
+<section id="services" class="py-10 bg-[aliceblue]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-sm font-semibold uppercase tracking-wider text-[var(--accent-dark)]">What We Do</span>
         <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-4 mb-4">
@@ -388,8 +388,8 @@
 
 <!-- TESTIMONIAL SECTION -->
 @if(($testimonial ?? collect())->where('is_active', true)->count() > 0)
-<section class="py-24 bg-[var(--bg-secondary)]">
-    <div class="max-w-7xl mx-auto px-6">
+<section class="py-2 bg-[var(--bg-secondary)]">
+    <div class="max-w-7xl mx-auto px-6 ">
         <div class="text-center mb-12">
             <span class="inline-flex items-center rounded-full border border-[var(--accent-dark)] bg-[rgba(11,103,144,0.12)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent-dark)]">Testimonials</span>
             <h2 class="mt-4 text-3xl md:text-4xl font-extrabold text-slate-950">What our clients say</h2>
@@ -492,7 +492,7 @@
 @endif
 
 <!-- CONTACT CTA SECTION -->
-<section class="py-24 bg-white">
+<section class="py-6 bg-white">
     <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6">
         <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#0C4A6E] via-[#075985] to-sky-700 px-6 py-16 md:px-12 md:py-18 lg:px-24 lg:py-20 text-center shadow-2xl shadow-sky-100/80">
             <div class="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>

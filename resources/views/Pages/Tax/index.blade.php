@@ -112,7 +112,7 @@
                         @php $trimmed = trim($point); @endphp
 
                         @if($trimmed !== '')
-                            <p>
+                            <p class="text-justify">
                                 {!! $renderQuoted($trimmed) !!}
                             </p>
                         @endif
