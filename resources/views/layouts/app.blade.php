@@ -1078,8 +1078,9 @@
             <!-- App Content end-->
         </div>
 
-    <div id="consultancyModal" class="fixed inset-0 z-[120] hidden">
+    <div id="consultancyModal" class="fixed overflow-y-auto inset-0 z-[120] hidden">
         <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm" data-close-consultancy></div>
+        
         <div class="relative flex min-h-full items-center justify-center p-4 sm:p-6">
             <div class="w-full max-w-2xl rounded-[2rem] border border-white/60 bg-white p-6 shadow-2xl shadow-slate-950/20 sm:p-8">
                 <div class="flex items-start justify-between gap-4">
@@ -1088,7 +1089,7 @@
                         <h3 class="mt-2 text-2xl font-extrabold text-slate-950 sm:text-3xl">Submit your information for consultancy</h3>
                         <p class="mt-3 text-sm leading-7 text-slate-600">Fill in your details and choose a subject for your consultancy request.</p>
                     </div>
-                    <button type="button" class="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-700" data-close-consultancy aria-label="Close consultancy form">
+                    <button type="button" class="flex h-11 w-11 items-center justify-center  text-slate-500 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-700" data-close-consultancy aria-label="Close consultancy form">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
