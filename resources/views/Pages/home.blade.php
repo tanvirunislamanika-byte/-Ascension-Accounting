@@ -72,21 +72,6 @@
                         Contact Us
                     </a>
                 </div>
-
-                <!-- Trust Section -->
-                <div class="reveal flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start" data-delay="400">
-                    <div class="avatar-stack">
-                        <div class="avatar bg-gradient-to-br from-blue-500 to-purple-600"></div>
-                        <div class="avatar bg-gradient-to-br from-blue-400 to-cyan-500"></div>
-                        <div class="avatar bg-gradient-to-br from-orange-500 to-red-600"></div>
-                        <div class="avatar bg-gradient-to-br from-pink-500 to-rose-600"></div>
-                        <div class="avatar bg-[var(--accent)] flex items-center justify-center text-xs font-bold text-white">+2k</div>
-                    </div>
-                    <div class="text-left">
-                        <div class="text-sm font-bold text-[var(--text-primary)]">2,500+ Companies</div>
-                        <div class="text-xs text-[var(--text-secondary)]">Trust DriveMonD worldwide</div>
-                    </div>
-                </div>
             </div>
 
             <!-- Right Content - Dashboard Mockup -->
